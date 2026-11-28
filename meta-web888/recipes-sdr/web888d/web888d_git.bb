@@ -11,9 +11,9 @@ SRC_URI = "git://github.com/jeskko/web888-ng.git;protocol=https;branch=main \
            file://web888d-safe.service \
            file://web888d.default \
            "
-# v0.18.0: signals explained and labelled, neural noise reduction (experimental), DGPS, twin passband tuning
-SRCREV = "db61559e52cc6d73fa8fa679ef982ee3e1a2d45a"
-PV = "0.18.0"
+# v0.18.1: a status bar mark for a newer OS release
+SRCREV = "154c209482307489f1f245888c5e6c1a40c25d57"
+PV = "0.18.1"
 
 S = "${UNPACKDIR}/${BB_GIT_DEFAULT_DESTSUFFIX}"
 
