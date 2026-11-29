@@ -48,6 +48,16 @@ CVE_STATUS[CVE-2026-89788] = "not-applicable-config: ksmbd, the in-kernel SMB se
 # Not fixed in 6.18.65 yet; the mainline fix applies as it is
 SRC_URI += "file://CVE-2026-72397.patch"
 
+# Not in 6.18.65 either (fixed in 7.2.x, 2026-11-29): ext4 writeback
+# (applies as it is), netlink groups (one context line differs), futex
+# private hash and slab sheaves (the same changes on 6.18's names)
+SRC_URI += "file://CVE-2026-100073.patch file://CVE-2026-98284.patch \
+    file://CVE-2026-98788.patch file://CVE-2026-98818.patch"
+
+# Microsoft's record names no code; it is the Azure network adapter
+# driver (drivers/net/ethernet/microsoft/mana, Red Hat's record)
+CVE_STATUS[CVE-2026-62840] = "not-applicable-config: the Microsoft Azure Network Adapter driver (CONFIG_MICROSOFT_MANA) is not built; it exists only for x86-64 and arm64 Hyper-V guests"
+
 # Open in 6.18.63 (the daily scan), checked against this kernel's
 # configuration (/proc/config.gz on a unit) and the Makefiles that build
 # each fix's files (CVSS 7.0 or more 2026-11-13, the rest 2026-11-17:
