@@ -11,9 +11,9 @@ SRC_URI = "git://github.com/jeskko/web888-ng.git;protocol=https;branch=main \
            file://web888d-safe.service \
            file://web888d.default \
            "
-# v0.18.1: a status bar mark for a newer OS release
-SRCREV = "154c209482307489f1f245888c5e6c1a40c25d57"
-PV = "0.18.1"
+# v0.19.0: skimmer shedding order, lenient config files, lighter WSPR, CW model
+SRCREV = "966a7518779c07f36665a50dfcdc51b2be7b3bfd"
+PV = "0.19.0"
 
 S = "${UNPACKDIR}/${BB_GIT_DEFAULT_DESTSUFFIX}"
 
