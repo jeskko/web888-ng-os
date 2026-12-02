@@ -145,6 +145,14 @@ and dusk, when web888d pools the less sure minutes (up to 10) before it
 hands chrony a sample. With no station received (and no NTP) the clock
 runs on its own crystal and drifts.
 
+With a GPS antenna on the unit's GPS connector, web888d reads the GPS
+receiver and its pulse per second and gives chrony the clock's error at
+each pulse (`[gps]`, on by default; nothing is sent until the receiver
+has a fix). chrony then follows GPS to microseconds, with or without the
+Internet. The Clock tab shows the antenna, the fix, the satellites and
+the pulses. `gps.locator = true` reports spots under the locator of the
+fix instead of `station.locator`.
+
 To use the receiver as the shack's clock where the Internet is poor (a
 DXpedition), turn on **NTP for the local network** on the Clock tab and
 point the other computers' NTP clients at the unit. Read the warning
