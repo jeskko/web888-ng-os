@@ -27,6 +27,12 @@
 # a key, SSH is off.
 #ssh_key =
 
+# The unit's own SSH host keys: ed25519 (the default), ecdsa or rsa, or
+# several separated by commas. The unit makes a key the first time it is
+# needed and keeps it; without this line ed25519 and any key the unit
+# already has. Only for SSH clients that can't do ed25519:
+#ssh_host_key = ed25519, rsa
+
 # The FPGA bitstream: channelizer (the default: the whole band in bins,
 # 32 receivers, zoomed waterfalls from the FPGA) or standard (12
 # receivers; the bitstream before v0.7.0, the one with the most hours on

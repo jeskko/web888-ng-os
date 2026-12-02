@@ -5,8 +5,10 @@
 # web888d start: the network, the hostname, the admin password and
 # SSH keys; a stable MAC address when the EEPROM has none. What it did
 # goes to web888-setup.log next to web888.txt. Also the bitstream web888d
-# loads (standard or channelizer), as its command line in /run, and the
-# tunnels to the Internet (frp, cloudflared, rathole, chisel: each
+# loads (standard or channelizer), as its command line in /run, the SSH
+# host keys dropbear serves (made on the configuration partition when
+# missing, never replaced), and the tunnels to the Internet (frp,
+# cloudflared, rathole, chisel: each
 # client's configuration in /run, its secret kept on the configuration
 # partition).
 #
@@ -40,6 +42,9 @@ CMDLINE=${WEB888_CMDLINE:-/proc/cmdline}
 STATE=$CONFIG/web888-setup
 NETDIR=$RUN/systemd/network
 SSHDIR=$RUN/web888/ssh
+HOSTKEY_DIR=$CONFIG/ssh
+DROPBEAR_ENV=$RUN/web888/dropbear.env
+DROPBEARKEY=${WEB888_DROPBEARKEY:-dropbearkey}
 NETIF=eth0
 
 CR=$(printf '\r')
@@ -102,7 +107,7 @@ unquote() {
 }
 
 admin_password="" have_password=0
-network="" address="" gateway="" dns="" hostname="" ssh_key="" bitstream="" band="" safe=""
+network="" address="" gateway="" dns="" hostname="" ssh_key="" ssh_host_key="" bitstream="" band="" safe=""
 frp_server="" frp_token="" frp_name="" frp_remote_port="" cloudflared_token=""
 rathole_server="" rathole_token="" rathole_name="" rathole_server_key=""
 chisel_server="" chisel_auth="" chisel_fingerprint="" chisel_remote_port=""
@@ -136,6 +141,7 @@ read_settings() {
 			[ -n "$val" ] && ssh_key="$ssh_key$val
 "
 			;;
+		ssh_host_key) ssh_host_key=$(printf '%s' "$val" | tr 'A-Z,' 'a-z ') ;;
 		bitstream) bitstream=$(printf '%s' "$val" | tr 'A-Z' 'a-z') ;;
 		band) band=$(printf '%s' "$val" | tr 'A-Z' 'a-z') ;;
 		safe) safe=$(printf '%s' "$val" | tr 'A-Z' 'a-z') ;;
@@ -441,6 +447,90 @@ EOF_KEYS
 	else
 		say "SSH: on for root with $nkeys keys from web888.txt"
 	fi
+}
+
+# The host keys dropbear serves, in $CONFIG/ssh (dropbear's own file
+# names): ssh_host_key lists the types (ed25519, ecdsa, rsa); without it
+# ed25519 and every key the unit already has, so a unit from before keeps
+# its RSA key and SSH clients that know it don't warn. A missing key is
+# made (RSA 3072 bits); one that exists is never replaced, and one not
+# listed stays on the partition, unused. The choice goes to dropbear as
+# its -r arguments ($DROPBEAR_ENV).
+HOSTKEY_TYPES="ed25519 ecdsa rsa"
+hostkey_file() {
+	echo "$HOSTKEY_DIR/dropbear_$1_host_key"
+}
+make_hostkey() { # make_hostkey TYPE
+	f=$(hostkey_file "$1")
+	size=""
+	[ "$1" = rsa ] && size="-s 3072"
+	rm -f "$f.new"
+	# shellcheck disable=SC2086
+	"$DROPBEARKEY" -t "$1" $size -f "$f.new" > /dev/null 2>&1 &&
+		mv -f "$f.new" "$f" && sync
+}
+listed() { # listed WORD LIST
+	case " $2 " in
+	*" $1 "*) return 0 ;;
+	esac
+	return 1
+}
+
+host_key_setting() {
+	rm -f "$DROPBEAR_ENV"
+	# without a login key, no SSH: nothing to serve
+	[ -s "$SSHDIR/authorized_keys" ] || return 0
+	want=""
+	for t in $ssh_host_key; do
+		if ! listed "$t" "$HOSTKEY_TYPES"; then
+			problem "ssh_host_key: \"$t\" is not ed25519, ecdsa or rsa; not used"
+		elif ! listed "$t" "$want"; then
+			want="$want $t"
+		fi
+	done
+	if [ -z "$want" ]; then
+		[ -n "$ssh_host_key" ] && problem "ssh_host_key: no usable type; the default"
+		want=ed25519
+		for t in $HOSTKEY_TYPES; do
+			[ "$t" != ed25519 ] && [ -s "$(hostkey_file "$t")" ] && want="$want $t"
+		done
+	fi
+	mkdir -p "$HOSTKEY_DIR" && chmod 700 "$HOSTKEY_DIR"
+	args="" served=""
+	for t in $want; do
+		f=$(hostkey_file "$t")
+		[ -e "$f" ] && [ ! -s "$f" ] && rm -f "$f"
+		if [ -s "$f" ]; then
+			served="$served, $t"
+		elif make_hostkey "$t"; then
+			served="$served, $t (made now)"
+		else
+			problem "SSH host key: couldn't make the $t key"
+			continue
+		fi
+		args="$args -r $f"
+	done
+	if [ -z "$args" ]; then
+		# none of the chosen ones: any the unit has, to stay reachable
+		want=""
+		for t in $HOSTKEY_TYPES; do
+			f=$(hostkey_file "$t")
+			[ -s "$f" ] && args="$args -r $f" && served="$served, $t" && want="$want $t"
+		done
+		if [ -z "$args" ]; then
+			problem "SSH host keys: none; SSH won't answer"
+			return 0
+		fi
+		problem "SSH host keys: the ones the unit has instead"
+	fi
+	printf 'DROPBEAR_HOSTKEY_ARGS=%s\n' "${args# }" > "$DROPBEAR_ENV"
+	say "SSH host keys: ${served#, }"
+	unused=""
+	for t in $HOSTKEY_TYPES; do
+		listed "$t" "$want" || [ ! -s "$(hostkey_file "$t")" ] || unused="$unused, $t"
+	done
+	[ -n "$unused" ] && say "SSH host keys kept, not served: ${unused#, }"
+	return 0
 }
 
 # ------------------------------------------------------------ safe mode
@@ -838,6 +928,7 @@ network_setting
 hostname_setting
 password_setting
 ssh_setting
+host_key_setting
 bitstream_setting
 tunnel_settings
 [ $problems = 0 ] && say "no problems"
