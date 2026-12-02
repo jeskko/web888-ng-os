@@ -18,3 +18,6 @@ CVE_STATUS[CVE-2026-107493] = "ignored: only when the caller passes its own stac
 CVE_STATUS[CVE-2026-95690] = "ignored: DTLS handshake reassembly; nothing in the image speaks DTLS (libcurl and rauc use TLS over TCP)"
 CVE_STATUS[CVE-2026-84786] = "ignored: a DANE-enabled TLS client; nothing in the image enables DANE (SSL_dane_enable): libcurl doesn't, and the openssl tool is root only"
 CVE_STATUS[CVE-2026-121482] = "ignored: CMS/PKCS#7 verification with CRL checking enabled; rauc verifies bundles without CRL checks (no check-crl in system.conf), kmod only reads module signatures (the kernel verifies them), and the openssl tool is root only"
+# The scan of 2026-12-01 (fixed in 3.5.10, released that day; wrynose is
+# still on 3.5.9)
+CVE_STATUS[CVE-2026-120666] = "ignored: AES-SIV with AAD passed after the plaintext; nothing in the image uses AES-SIV (libcurl's TLS and rauc's CMS use other modes), only the root-only openssl tool could be told to"

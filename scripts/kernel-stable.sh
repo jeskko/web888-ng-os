@@ -9,14 +9,21 @@
 # Xilinx's tag must contain an earlier stable release (Xilinx merges them
 # in). Files where Xilinx carries its own version and the merge conflicts
 # keep Xilinx's version; they are listed in the patch's message, and
-# CVEs fixed only in them want a CVE_STATUS in the recipe. WORKDIR wants
-# a few GB; an existing linux-xlnx clone can lend its objects through
-# REFERENCE=<path to its objects dir>.
+# CVEs fixed only in them want a CVE_STATUS in the recipe. Files in
+# STABLE_HUNKS (space-separated; the default below) are merged instead,
+# each conflicting hunk taking the stable side: for a file the board
+# uses, where keeping Xilinx's whole file would drop stable fixes and can
+# break the build (6.18.66: macb_main.c against stable's macb.h). Build
+# the result before using it. WORKDIR wants a few GB; an existing
+# linux-xlnx clone can lend its objects through REFERENCE=<path to its
+# objects dir>.
 set -eu
-[ $# -eq 3 ] || { sed -n '3,14p' "$0"; exit 2; }
+[ $# -eq 3 ] || { sed -n '3,20p' "$0"; exit 2; }
 xtag=$1 stag=$2 work=$3
 out=$(cd "$(dirname "$0")/.." && pwd)/meta-web888/recipes-kernel/linux/linux-xlnx
 ver=${stag#v}
+# the Zynq-7000 GEM Ethernet driver
+stable_hunks=${STABLE_HUNKS-drivers/net/ethernet/cadence/macb_main.c}
 g() { git -c user.name=web888-ng -c user.email=web888-ng@users.noreply.github.com "$@"; }
 
 [ -d "$work/.git" ] || git init -q "$work"
@@ -28,12 +35,25 @@ git fetch -q https://github.com/gregkh/linux "refs/tags/$stag:refs/tags/$stag"
 
 g checkout -q -B web888-merge "$xtag"
 if ! g merge -q --no-edit "$stag"; then
-	conflicts=$(git diff --name-only --diff-filter=U)
-	git checkout --ours -- $conflicts
-	git add -- $conflicts
+	conflicts= merged=
+	for f in $(git diff --name-only --diff-filter=U); do
+		case " $stable_hunks " in
+		*" $f "*)
+			git show ":1:$f" > .web888-base
+			git show ":3:$f" > .web888-theirs
+			git show ":2:$f" > "$f"
+			git merge-file --theirs "$f" .web888-base .web888-theirs
+			rm -f .web888-base .web888-theirs
+			merged="$merged $f" ;;
+		*)
+			git checkout --ours -- "$f"
+			conflicts="$conflicts $f" ;;
+		esac
+		git add -- "$f"
+	done
 	g commit -q --no-edit
 else
-	conflicts=
+	conflicts= merged=
 fi
 
 g checkout -q -B web888-stable "$xtag"
@@ -48,6 +68,13 @@ git diff "$xtag" web888-merge | git apply --index
 	echo
 	for f in $conflicts; do echo "  $f"; done
 	echo
+	if [ -n "$merged" ]; then
+		echo "These conflicted too and are merged, each conflicting hunk"
+		echo "taking the stable side:"
+		echo
+		for f in $merged; do echo "  $f"; done
+		echo
+	fi
 	echo "Made by os scripts/kernel-stable.sh."
 	echo
 	echo "Upstream-Status: Backport [stable $stag, merged into Xilinx's $xtag]"

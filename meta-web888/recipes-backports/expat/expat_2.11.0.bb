@@ -46,3 +46,4 @@ CVE_PRODUCT = "expat libexpat"
 # and service files with it: no XML from outside reaches the parser.
 CVE_STATUS[CVE-2026-137951] = "not-applicable-config: needs XML_GE=0 with XML_UNICODE; built with the defaults (XML_GE=1, char)"
 CVE_STATUS[CVE-2026-137992] = "not-reachable: duplicate ATTLIST declarations in an internal DTD subset; libexpat parses only dbus's and avahi's root-owned config files here (upstream fix PR #1537 not merged yet)"
+CVE_STATUS[CVE-2026-139881] = "not-reachable: the predictable hash salt comes only from the /dev/urandom fallback after short reads; built against glibc 2.43, expat takes its salt from arc4random_buf() (HAVE_ARC4RANDOM_BUF, glibc 2.36 and later) and leaves that path out; it also parses only dbus's and avahi's root-owned config files here"
