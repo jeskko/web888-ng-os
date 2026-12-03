@@ -9,20 +9,20 @@ LICENSE = "GPL-3.0-or-later"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/GPL-3.0-or-later;md5=1c76c4cc354acaac30ed4d5eefea7245"
 
 # HF and VHF from v0.2.0, the hardware-tested HF (later rebuilds share
-# changed code with the channelizer and haven't run on a board); the HF
-# channelizer from v0.4.0 (with the zoom engine; the one run on a board),
-# the VHF channelizer from v0.5.0
+# changed code with the channelizer and haven't run on a board); both
+# channelizers from v0.6.0 (the PPS stamp; the HF one's sources ran on a
+# board with GPS)
 REL = "https://github.com/jeskko/web888-ng-hw/releases/download"
 SRC_URI = "${REL}/v0.2.0/websdr_hf.bit;name=hf;unpack=0 \
            ${REL}/v0.2.0/websdr_vhf.bit;name=vhf;unpack=0 \
-           ${REL}/v0.4.0/websdr_pfb.bit;name=pfb;unpack=0 \
+           ${REL}/v${PV}/websdr_pfb.bit;name=pfb;unpack=0 \
            ${REL}/v${PV}/websdr_pfb_vhf.bit;name=pfbvhf;unpack=0 \
            "
 # from the releases' SHA256SUMS
 SRC_URI[hf.sha256sum] = "ef9740501352995128c586fad718b35c2b8866c54ff981978b160b0a8814a2f4"
 SRC_URI[vhf.sha256sum] = "62df1ddcb1bb86e5f59430ccfef2eb298e3bf0f11fef7e14738f59218320e3ad"
-SRC_URI[pfb.sha256sum] = "a5cfc8bddf9247289df832f17f682fcdb439505d11aac81356149483c85ee52f"
-SRC_URI[pfbvhf.sha256sum] = "f8647990334fef26f405bb9319c6ba4107b542c42dc114d87e6a4459123e3896"
+SRC_URI[pfb.sha256sum] = "87b6865e6757a43e732224641bb41bc893f950308f804df1834ad957e583eaa7"
+SRC_URI[pfbvhf.sha256sum] = "ee0a6ef0a6a9a3b3d2fe33c6116bc980a90030be5e8e26053ccf899aff7645b1"
 
 S = "${UNPACKDIR}"
 

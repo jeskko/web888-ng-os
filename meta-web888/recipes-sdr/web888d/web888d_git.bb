@@ -11,9 +11,9 @@ SRC_URI = "git://github.com/jeskko/web888-ng.git;protocol=https;branch=main \
            file://web888d-safe.service \
            file://web888d.default \
            "
-# v0.19.0: skimmer shedding order, lenient config files, lighter WSPR, CW model
-SRCREV = "966a7518779c07f36665a50dfcdc51b2be7b3bfd"
-PV = "0.19.0"
+# v0.20.0: the board's GPS to chrony, GPS sample timestamps, the EXT CLK connector
+SRCREV = "5912f4a7471e609556cc1fb4edba3bd5ebd1a8c1"
+PV = "0.20.0"
 
 S = "${UNPACKDIR}/${BB_GIT_DEFAULT_DESTSUFFIX}"
 

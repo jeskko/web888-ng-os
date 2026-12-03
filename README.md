@@ -16,10 +16,14 @@ QEMU virtual Web-888) and [web888-ng](https://github.com/jeskko/web888-ng)
     2026-10-30, with the right RF frequencies.
   * The same unit ran web888d v0.11.0 with the channelizer from its card
     on 2026-11-14.
+  * Two more Web-888s run from their cards since 2026-12-03 (v0.17.1, one
+    switched from the stock card over the network); one with a GPS
+    antenna ran this release's GPS work in a development image.
 * **Most testing** is still in the emulator of web888-ng-hw.
 
 | Release | web888d | What's new |
 |---|---|---|
+| v0.18.0 | v0.20.0 | The board's GPS: chrony's reference clock, GPS sample timestamps (the PPS stamp, hw v0.6.0), the EXT CLK connector; ed25519 SSH host keys |
 | v0.17.1 | v0.19.0 | Kernel security fixes: Linux 6.18.66 (IP fragments, IPv6 routes, ...), block and pagemap backports |
 | v0.17.0 | v0.19.0 | Config files that don't stop web888d (#9); a shedding order for the skimmers; WSPR with a third less CPU; a better CW decoder in the page |
 | v0.16.2 | v0.18.1 | Four kernel security fixes (ext4, futex, slab, netlink) |
