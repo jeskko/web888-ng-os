@@ -14,3 +14,7 @@ CVE_STATUS[CVE-2026-126765] = "backported-patch: release/2.43/master 95a049c9 (g
 CVE_STATUS[CVE-2026-121758] = "backported-patch: release/2.43/master 5f7cc102 (ISO-2022-CN-EXT SO without a designation, bug 34774)"
 # No program in the image calls this (its dynamic imports, 2026-11-17)
 CVE_STATUS[CVE-2010-4756] = "not-applicable-config: glob() with an attacker's pattern (an FTP daemon's STAT); no program in the image calls glob()"
+# The image installs no gconv modules (no /usr/lib/gconv): iconv has only
+# glibc's built-in UTF-8, UCS-2/4, ASCII and ISO-8859-1 converters
+CVE_STATUS[CVE-2026-121757] = "not-applicable-config: the CP949 (UHC) converter is a gconv module the image doesn't install"
+CVE_STATUS[CVE-2026-124024] = "not-applicable-config: the IBM1390/IBM1399 converters are gconv modules the image doesn't install"

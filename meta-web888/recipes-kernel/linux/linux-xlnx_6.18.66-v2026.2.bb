@@ -159,3 +159,32 @@ CVE_STATUS_WEB888_K_CPUSET = "CVE-2026-139192 CVE-2026-139194"
 CVE_STATUS_WEB888_K_CPUSET[status] = "not-applicable-config: cpusets are not built (CONFIG_CPUSETS off)"
 CVE_STATUS[CVE-2026-139772] = "not-applicable-config: proxy execution with core scheduling; neither is built (CONFIG_SCHED_PROXY_EXEC, SCHED_CORE off)"
 CVE_STATUS[CVE-2026-139795] = "not-applicable-config: the Microsoft Azure Network Adapter driver (CONFIG_MICROSOFT_MANA) is not built; it exists only for x86-64 and arm64 Hyper-V guests"
+# The scan of 2026-12-04: 45 new kernel CVEs, fixed so far only in 7.3.7
+# and 7.4 (no 6.18 release has them yet). Checked file by file against a
+# build of this kernel with the unit's /proc/config.gz; none needs a
+# backport.
+CVE_STATUS_WEB888_K_BPF += "CVE-2026-143153 CVE-2026-143306 CVE-2026-143324 CVE-2026-143353 CVE-2026-143358 CVE-2026-143363"
+CVE_STATUS_WEB888_K_SMB += "CVE-2026-143038 CVE-2026-143060"
+CVE_STATUS_WEB888_K_FS += "CVE-2026-143200 CVE-2026-143339"
+CVE_STATUS_WEB888_K_ARCH += "CVE-2026-143077 CVE-2026-143367"
+CVE_STATUS_WEB888_K_HW += "CVE-2026-142957 CVE-2026-142961 CVE-2026-143073 CVE-2026-143094 CVE-2026-143120 \
+    CVE-2026-143156 CVE-2026-143206 CVE-2026-143207 CVE-2026-143214 CVE-2026-143250 CVE-2026-143311 \
+    CVE-2026-143312 CVE-2026-143316 CVE-2026-143383 CVE-2026-143390"
+CVE_STATUS_GROUPS += "CVE_STATUS_WEB888_K_SCX CVE_STATUS_WEB888_K_TLS"
+CVE_STATUS_WEB888_K_SCX = "CVE-2026-143085 CVE-2026-143194 CVE-2026-143323"
+CVE_STATUS_WEB888_K_SCX[status] = "not-applicable-config: sched_ext is not built (CONFIG_SCHED_CLASS_EXT off)"
+CVE_STATUS_WEB888_K_TLS = "CVE-2026-143187 CVE-2026-143188"
+CVE_STATUS_WEB888_K_TLS[status] = "not-applicable-config: kernel TLS is not built (CONFIG_TLS off)"
+CVE_STATUS[CVE-2026-143075] = "not-applicable-config: kprobe/uprobe/fprobe trace events are not built (CONFIG_PROBE_EVENTS off)"
+CVE_STATUS[CVE-2026-143289] = "not-applicable-config: multicast routing is not built (CONFIG_IP_MROUTE, IPV6_MROUTE off)"
+CVE_STATUS[CVE-2026-143293] = "not-applicable-config: virtio_blk is not built (CONFIG_VIRTIO_BLK off)"
+CVE_STATUS[CVE-2026-143299] = "not-reachable: virtio_ring is built but there is no virtio transport (CONFIG_VIRTIO_PCI, VIRTIO_MMIO off), so no virtio device"
+CVE_STATUS[CVE-2026-143128] = "not-applicable-config: network namespaces are not built (CONFIG_NAMESPACES off): the only netns is init_net, which is never dismantled"
+CVE_STATUS[CVE-2026-143291] = "not-reachable: the board has no CAN interface: the Zynq's CAN controllers are disabled in its device tree"
+CVE_STATUS[CVE-2026-143028] = "not-reachable: device-mapper tables are built through /dev/mapper/control (root's); here only dm-verity during a RAUC install, and root is the only account with a login"
+CVE_STATUS[CVE-2026-143051] = "not-reachable: overlayfs data-only lower layers (lowerdir with ::) are not used; the image's overlays (/var/lib, /var/cache, /srv, /var/spool) have one lower layer, and the leak needs a failed inode allocation"
+CVE_STATUS[CVE-2026-143052] = "not-reachable: the use-after-free needs an upper layer whose dentries die on dput (FUSE, not built: CONFIG_FUSE_FS off); the image's upper layers are tmpfs"
+CVE_STATUS[CVE-2026-143053] = "not-reachable: concurrent GPIO label updates need line requests through /dev/gpiochip0 (root's, mode 0600); root is the only account with a login"
+CVE_STATUS[CVE-2026-143109] = "not-reachable: needs open_by_handle_at (CAP_DAC_READ_SEARCH), open_tree and move_mount, all root's; root is the only account with a login"
+CVE_STATUS[CVE-2026-143259] = "not-reachable: needs a SCHED_DEADLINE task (CAP_SYS_NICE: root) moved out of its class while it exits; none runs, and root is the only account with a login"
+CVE_STATUS[CVE-2026-143278] = "not-reachable: on unregistering a network device with cached IPv6 routes; the board's devices (eth0, lo, sit0) are never unregistered, only root could add and remove others, and root is the only account with a login"
