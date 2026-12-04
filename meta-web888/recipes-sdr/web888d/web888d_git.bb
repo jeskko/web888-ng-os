@@ -11,9 +11,9 @@ SRC_URI = "git://github.com/jeskko/web888-ng.git;protocol=https;branch=main \
            file://web888d-safe.service \
            file://web888d.default \
            "
-# v0.20.0: the board's GPS to chrony, GPS sample timestamps, the EXT CLK connector
-SRCREV = "5912f4a7471e609556cc1fb4edba3bd5ebd1a8c1"
-PV = "0.20.0"
+# v0.21.0: the ADC clock by the time-code stations, channelizer IQ stamps fixed, admin tab layouts
+SRCREV = "ced28e279865d38a15d5e0128006db8429236b0f"
+PV = "0.21.0"
 
 S = "${UNPACKDIR}/${BB_GIT_DEFAULT_DESTSUFFIX}"
 
