@@ -61,6 +61,10 @@ SRC_URI += "file://CVE-2026-100073.patch file://CVE-2026-98284.patch \
 # here) and pinned-page leaks in bio_iov_iter_align_down() (on 6.18's
 # loop)
 SRC_URI += "file://CVE-2026-138833.patch file://CVE-2026-139435.patch"
+# Xilinx's Zynq-7000S check refuses CPU1 whenever eFuse status bit 7 is
+# set; some XC7Z010s have it set and their second core runs (mainline and
+# the stock firmware start it): refuse it only on the single-core parts
+SRC_URI += "file://zynq-efuse-dual-core-cpu1.patch"
 
 # Microsoft's record names no code; it is the Azure network adapter
 # driver (drivers/net/ethernet/microsoft/mana, Red Hat's record)

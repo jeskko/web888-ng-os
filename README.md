@@ -23,6 +23,7 @@ QEMU virtual Web-888) and [web888-ng](https://github.com/jeskko/web888-ng)
 
 | Release | web888d | What's new |
 |---|---|---|
+| v0.18.1 | v0.20.0 | Both CPU cores on boards whose eFuse marks the second one disabled; CVE statuses |
 | v0.18.0 | v0.20.0 | The board's GPS: chrony's reference clock, GPS sample timestamps (the PPS stamp, hw v0.6.0), the EXT CLK connector; ed25519 SSH host keys |
 | v0.17.1 | v0.19.0 | Kernel security fixes: Linux 6.18.66 (IP fragments, IPv6 routes, ...), block and pagemap backports |
 | v0.17.0 | v0.19.0 | Config files that don't stop web888d (#9); a shedding order for the skimmers; WSPR with a third less CPU; a better CW decoder in the page |

@@ -1,0 +1,65 @@
+From 7888f8bcd86b1c54ca467db76f233cf4a55223e6 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Jarkko=20V=C3=A4=C3=A4r=C3=A4niemi?= <oh8hql@gmail.com>
+Date: Fri, 4 Dec 2026 16:38:55 +0200
+Subject: [PATCH] ARM: zynq: start CPU1 on dual-core parts whose eFuse marks it
+ disabled
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Xilinx's Zynq-7000S support refuses CPU1 when eFuse status bit 7 is set.
+That bit belongs on the single-core 7Z007S/7Z012S/7Z014S, but some
+XC7Z010s (PSS_IDCODE device code 0x2) have it set too, and their second
+core runs: mainline Linux has no such check and starts it, as does the
+Web-888's stock firmware (a 6.6 xilinx kernel without the check). Refuse
+CPU1 only on the single-core device codes; on others start it and warn.
+
+Upstream-Status: Inappropriate [linux-xlnx only: the check isn't in mainline]
+Signed-off-by: Jarkko Vääräniemi <oh8hql@gmail.com>
+---
+ arch/arm/mach-zynq/efuse.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm/mach-zynq/efuse.c b/arch/arm/mach-zynq/efuse.c
+index b7d142b74f93..4f4c7f3e7d3a 100644
+--- a/arch/arm/mach-zynq/efuse.c
++++ b/arch/arm/mach-zynq/efuse.c
+@@ -18,6 +18,11 @@
+ /* 0 means cpu1 is working, 1 means cpu1 is broken */
+ #define EFUSE_STATUS_CPU_BIT	BIT(7)
+ 
++/* PSS_IDCODE device codes of the single-core parts (U-Boot's zynqpl.h) */
++#define ZYNQ_DEVICE_7Z007S	0x03
++#define ZYNQ_DEVICE_7Z012S	0x1c
++#define ZYNQ_DEVICE_7Z014S	0x08
++
+ void __iomem *zynq_efuse_base;
+ 
+ /**
+@@ -42,7 +47,22 @@ bool zynq_efuse_cpu_state(int cpu)
+ 	if (!state)
+ 		return true;
+ 
+-	return false;
++	/*
++	 * Only the single-core Zynq-7000S parts are meant to have this bit
++	 * set. Some XC7Z010s (device code 0x2) have it too, and their second
++	 * core runs: kernels without this check, such as mainline's, start
++	 * it. Trust the device code and say so.
++	 */
++	switch (zynq_slcr_get_device_id()) {
++	case ZYNQ_DEVICE_7Z007S:
++	case ZYNQ_DEVICE_7Z012S:
++	case ZYNQ_DEVICE_7Z014S:
++		return false;
++	default:
++		pr_warn("zynq: eFuse marks CPU%d disabled, but device code 0x%x is a dual-core part: starting it\n",
++			cpu, zynq_slcr_get_device_id());
++		return true;
++	}
+ }
+ 
+ /**
+-- 
+2.56.1
+
