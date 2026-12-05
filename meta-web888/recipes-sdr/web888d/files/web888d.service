@@ -19,6 +19,10 @@ ExecStart=/usr/bin/web888d $WEB888D_ARGS $WEB888D_EXTRA
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
+# its output in the journal as local7: systemd-netlogd leaves that out
+# when it forwards the system log ([syslog] system; web888d's own events
+# reach the server by themselves)
+SyslogFacility=local7
 
 [Install]
 WantedBy=multi-user.target

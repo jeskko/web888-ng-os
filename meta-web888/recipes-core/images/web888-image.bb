@@ -22,6 +22,8 @@ IMAGE_INSTALL += "frp cloudflared rathole chisel"
 IMAGE_INSTALL += "rauc e2fsprogs-resize2fs"
 # The clock: chrony (NTP, and the time-code stations web888d receives)
 IMAGE_INSTALL += "chrony chronyc"
+# the journal to a syslog server, when web888d's [syslog] system is set
+IMAGE_INSTALL += "systemd-netlogd"
 BAD_RECOMMENDATIONS += "rauc-mark-good"
 
 IMAGE_LINGUAS = ""

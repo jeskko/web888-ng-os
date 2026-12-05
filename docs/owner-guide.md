@@ -127,6 +127,7 @@ Out to the Internet, each only when its setting is on:
 | `time1-4.google.com` (NTP) | the clock (chrony; the time-code stations web888d receives also feed it: see below) | always |
 | your tunnel's server, or Cloudflare | the receiver from the Internet | a tunnel in `web888.txt` (none) |
 | your gpsd | the locator from GPS | `station.gpsd` (none) |
+| your syslog server, your MQTT broker | web888d's events (`syslog.events`, `mqtt.events`); with `syslog.system`, the system log too (systemd-netlogd) | `syslog.server`, `mqtt.server` (none) |
 
 On the local network: DHCP (unless static), mDNS (`<hostname>.local`,
 UDP 5353), and the unit's own services: the web page and the admin pages
@@ -175,7 +176,10 @@ Work down the list:
 
 1. **The receiver page works but something is off:** the admin page's
    **Logs** (web888d, the whole system, the kernel, `web888-setup.log`)
-   and **Status**. Download a log to send it with a report.
+   and **Status**. Download a log to send it with a report. The logs
+   are kept in memory and gone after a restart: to keep them, send them
+   to a syslog server (`syslog.server`, and `syslog.system = true` for
+   the system log as well as web888d's events).
 2. **The page doesn't come up, but the unit is on the network** (the
    router sees it): look at `web888-setup.log` on the card. A mistyped
    network setting is the usual cause.
