@@ -42,9 +42,12 @@ do_install:append() {
 FILES:${PN} += "${nonarch_libdir}/systemd/systemd-netlogd ${systemd_system_unitdir}"
 CONFFILES:${PN} = "${sysconfdir}/netlogd.conf"
 
-# its own user, in the journal's group (to read the system journal)
+# its own user, in the journal's group (to read the system journal). The
+# group is systemd's; made here too, as the image may install this
+# package first (useradd skips a group that exists)
 USERADD_PACKAGES = "${PN}"
 USERADD_DEPENDS = "systemd"
+GROUPADD_PARAM:${PN} = "--system systemd-journal"
 USERADD_PARAM:${PN} = "--system --no-create-home --home-dir / --shell /sbin/nologin --gid systemd-journal systemd-journal-netlog"
 
 SYSTEMD_SERVICE:${PN} = "systemd-netlogd.service"
