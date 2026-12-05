@@ -23,6 +23,7 @@ QEMU virtual Web-888) and [web888-ng](https://github.com/jeskko/web888-ng)
 
 | Release | web888d | What's new |
 |---|---|---|
+| v0.20.0 | v0.22.0 | The system log to a syslog server (systemd-netlogd, `[syslog] system`), no BusyBox syslogd, ECDSA P-384 SSH host keys by default, RBU's times fixed |
 | v0.19.0 | v0.21.0 | The ADC clock from the time-code stations without GPS (`[timecode] correct_clock`), channelizer timestamps ~1 ms earlier (fixed), new admin tab layouts |
 | v0.18.1 | v0.20.0 | Both CPU cores on boards whose eFuse marks the second one disabled; CVE statuses |
 | v0.18.0 | v0.20.0 | The board's GPS: chrony's reference clock, GPS sample timestamps (the PPS stamp, hw v0.6.0), the EXT CLK connector; ed25519 SSH host keys |
