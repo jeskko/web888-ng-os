@@ -36,9 +36,9 @@ that writes SD cards (Raspberry Pi Imager, balenaEtcher, `bmaptool` or
    * `ssh_key`: your SSH public key, for a shell (`ssh root@<unit>`);
      one `ssh_key` line per key. Without a key, SSH is off.
    * `ssh_host_key`, rarely: the unit's own SSH host key types. The
-     default is ed25519 (and any key the unit already has, so an
-     updated unit keeps its old one); `rsa` or `ecdsa` only for SSH
-     clients that can't do ed25519.
+     default is ECDSA on NIST P-384 (and any key the unit already has,
+     so an updated unit keeps its old one too); `ed25519` or `rsa` for
+     SSH clients that can't do ECDSA, or to serve one of those alone.
    * Tunnels, to reach the receiver from the Internet without opening a
      port on your router: [tunnels.md](tunnels.md).
 4. Save, eject, power the Web-888 off, put the card in, power on.

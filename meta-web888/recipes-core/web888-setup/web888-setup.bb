@@ -5,7 +5,7 @@ partition at boot (network, hostname, admin password, SSH key, a stable \
 MAC without one in the EEPROM, the tunnels to the Internet). \
 web888-boot-ok gives this boot's root slot its tries back once web888d runs. Also: the U-Boot environment's \
 place for fw_setenv, the watchdog fed by systemd, SSH host keys on the \
-configuration partition (ed25519 by default, ssh_host_key in web888.txt)."
+configuration partition (ECDSA P-384 by default, ssh_host_key in web888.txt)."
 LICENSE = "GPL-3.0-or-later"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/GPL-3.0-or-later;md5=1c76c4cc354acaac30ed4d5eefea7245"
 
