@@ -118,7 +118,7 @@ CVE_STATUS_WEB888_K_HW[status] = "not-applicable-config: a driver for hardware t
 CVE_STATUS_WEB888_K_FS = "CVE-2026-98250 CVE-2026-99756 CVE-2026-99679 CVE-2026-99369 CVE-2026-98960 CVE-2026-89772 CVE-2026-80899 CVE-2026-72377"
 CVE_STATUS_WEB888_K_FS[status] = "not-applicable-config: the file system or file server is not built (CONFIG_BTRFS_FS, EROFS_FS, AFS_FS, XFS_FS, NFSD off)"
 CVE_STATUS_WEB888_K_ARCH = "CVE-2026-99337 CVE-2026-99472 CVE-2026-99493 CVE-2026-99495 CVE-2026-99586 CVE-2026-99125 CVE-2026-97526 CVE-2026-98652 CVE-2026-90211 CVE-2026-93181 CVE-2026-98551"
-CVE_STATUS_WEB888_K_ARCH[status] = "not-applicable-platform: s390, x86 or arm64 code, or KVM (which 32-bit ARM no longer has); this is a 32-bit ARM (Zynq-7000) kernel"
+CVE_STATUS_WEB888_K_ARCH[status] = "not-applicable-platform: s390, x86 or arm64 code (arm64 SMMUv3 included), or KVM (which 32-bit ARM no longer has); this is a 32-bit ARM (Zynq-7000) kernel"
 CVE_STATUS[CVE-2026-98816] = "not-applicable-config: constant blinding is part of the BPF JIT, which is not built (CONFIG_BPF_JIT off)"
 CVE_STATUS[CVE-2026-98938] = "not-applicable-config: Rust support is not built (CONFIG_RUST off)"
 CVE_STATUS[CVE-2026-98972] = "not-applicable-config: cpusets are not built (CONFIG_CPUSETS off)"
@@ -192,3 +192,7 @@ CVE_STATUS[CVE-2026-143053] = "not-reachable: concurrent GPIO label updates need
 CVE_STATUS[CVE-2026-143109] = "not-reachable: needs open_by_handle_at (CAP_DAC_READ_SEARCH), open_tree and move_mount, all root's; root is the only account with a login"
 CVE_STATUS[CVE-2026-143259] = "not-reachable: needs a SCHED_DEADLINE task (CAP_SYS_NICE: root) moved out of its class while it exits; none runs, and root is the only account with a login"
 CVE_STATUS[CVE-2026-143278] = "not-reachable: on unregistering a network device with cached IPv6 routes; the board's devices (eth0, lo, sit0) are never unregistered, only root could add and remove others, and root is the only account with a login"
+# The scan of 2026-12-06: 4 new kernel CVEs (fixed in 6.18.67, 7.3.x, 7.4)
+CVE_STATUS_WEB888_K_SMB += "CVE-2026-143042 CVE-2026-143032"
+CVE_STATUS_WEB888_K_ARCH += "CVE-2026-143420"
+CVE_STATUS[CVE-2026-139188] = "not-applicable-config: traffic control is not built (CONFIG_NET_SCHED off), so no qdisc accounts GSO segments; nor are TUN or virtio_net, the usual sources of SKB_GSO_DODGY packets"

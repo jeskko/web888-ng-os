@@ -6,3 +6,6 @@ CVE_STATUS[CVE-2025-59529] = "not-reachable: a local denial of service through a
 # The scan of 2026-11-25 (fixed in 0.9-rc5, not released as 0.9 yet)
 CVE_STATUS[CVE-2026-59987] = "not-reachable: a local D-Bus client's RecordBrowserNew call crashes avahi-daemon; root is the only account with a login"
 CVE_STATUS[CVE-2026-58406] = "not-applicable-platform: a negative char passed to tolower(); char is unsigned on ARM (armhf), so the value can't be negative"
+# The scan of 2026-12-06 (both fixed after 0.9-rc5)
+CVE_STATUS[CVE-2026-145354] = "not-reachable: a local D-Bus client's EntryGroup.AddService calls with AVAHI_PUBLISH_UPDATE grow avahi-daemon until the OOM killer stops it; root is the only account with a login"
+CVE_STATUS[CVE-2026-145353] = "not-reachable: forged org.freedesktop.Avahi signals from an unprivileged local D-Bus client; root is the only account with a login"
