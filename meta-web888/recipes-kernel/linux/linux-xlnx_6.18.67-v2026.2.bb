@@ -1,18 +1,19 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Xilinx's 2026.2 kernel (linux-xlnx xlnx_rebase_v6.18_LTS, 6.18.40; the
 # recipe as meta-xilinx's wrynose-next has it) with the stable updates up
-# to 6.18.66 on top: about 3400 of the CVEs open in 6.18.40 are fixed in
-# 6.18.41 to 6.18.66, which Xilinx hasn't merged yet (6.18.64: 205 more,
+# to 6.18.67 on top: about 3400 of the CVEs open in 6.18.40 are fixed in
+# 6.18.41 to 6.18.67, which Xilinx hasn't merged yet (6.18.64: 205 more,
 # 2026-11-20; 6.18.65: 7 of the 11 the scan of 2026-11-25 had open;
-# 6.18.66: 68 of the 102 new in the scan of 2026-11-30).
+# 6.18.66: 68 of the 102 new in the scan of 2026-11-30; 6.18.67: 292 of
+# the 320 new in the scan of 2026-12-07).
 #
-# linux-6.18.66-stable.patch.xz is stable v6.18.66 merged into Xilinx's
+# linux-6.18.67-stable.patch.xz is stable v6.18.67 merged into Xilinx's
 # tag, as one commit; scripts/kernel-stable.sh makes it again from the two
 # public trees. Where Xilinx has its own version of a file and the merge
 # conflicts, Xilinx's file is kept and the stable changes to it are left
 # out (the list is in the patch's message). Drop this recipe when
 # meta-xilinx has a kernel at least this new.
-LINUX_VERSION = "6.18.66"
+LINUX_VERSION = "6.18.67"
 YOCTO_META ?= "git://git.yoctoproject.org/yocto-kernel-cache;type=kmeta;name=meta;branch=yocto-6.18;destsuffix=yocto-kmeta"
 KBRANCH = "xlnx_rebase_v6.18_LTS"
 SRCREV = "85261a88dc955839e3dabe5339b3a8d86ec545db"
@@ -31,8 +32,8 @@ PV .= "+v2026.2"
 # ours, then linux-xlnx.inc's own files (linux-xlnx-kmeta, ...) next to
 # it in meta-xilinx-core
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:${@os.path.dirname(bb.utils.which(d.getVar('BBPATH'), 'recipes-kernel/linux/linux-xlnx.inc'))}/linux-xlnx:"
-SRC_URI += "file://linux-6.18.66-stable.patch.xz"
-# the version check reads the Makefile: after the patch makes it 6.18.66
+SRC_URI += "file://linux-6.18.67-stable.patch.xz"
+# the version check reads the Makefile: after the patch makes it 6.18.67
 addtask kernel_version_sanity_check after do_patch
 
 # Fixed in stable after 6.18.40 only in files where Xilinx's version is
@@ -48,15 +49,14 @@ CVE_STATUS[CVE-2026-89788] = "not-applicable-config: ksmbd, the in-kernel SMB se
 CVE_STATUS[CVE-2026-142814] = "not-applicable-config: ksmbd (fs/smb/server) break notifications; not built (CONFIG_SMB_SERVER is not set)"
 CVE_STATUS[CVE-2026-142815] = "not-applicable-config: ksmbd (fs/smb/server) queued TCP writes; not built (CONFIG_SMB_SERVER is not set)"
 
-# Not fixed in 6.18.66 yet; the mainline fix applies as it is
+# Not fixed in 6.18.67 yet; the mainline fix applies as it is
 SRC_URI += "file://CVE-2026-72397.patch"
 
-# Not in 6.18.66 either (fixed in 7.2.x, 2026-11-29): ext4 writeback
-# (applies as it is), netlink groups (one context line differs), futex
-# private hash and slab sheaves (the same changes on 6.18's names)
-SRC_URI += "file://CVE-2026-100073.patch file://CVE-2026-98284.patch \
-    file://CVE-2026-98788.patch file://CVE-2026-98818.patch"
-# Not in 6.18.66 (fixed in 7.3.4/7.3.6, 2026-11-30): /proc pagemap and
+# Not in 6.18.67 either (fixed in 7.2.10, 2026-11-29): slab sheaves (the
+# same change on 6.18's names). 6.18.67 has the other three of that
+# round (ext4 writeback, netlink groups, futex private hash).
+SRC_URI += "file://CVE-2026-98818.patch"
+# Not in 6.18.67 (fixed in 7.3.4/7.3.6, 2026-11-30): /proc pagemap and
 # clear_refs on special PMDs (applies as it is; THP code, not compiled
 # here) and pinned-page leaks in bio_iov_iter_align_down() (on 6.18's
 # loop)
@@ -114,7 +114,7 @@ CVE_STATUS_WEB888_K_HW = "CVE-2026-139079 CVE-2026-139084 CVE-2026-139402 CVE-20
     CVE-2026-98338 CVE-2026-98333 CVE-2026-98332 CVE-2026-98815 CVE-2026-98814 CVE-2026-98153 CVE-2023-6238 \
     CVE-2026-98617 CVE-2026-98562 CVE-2026-98288 CVE-2026-98355 CVE-2026-98292 CVE-2026-90098 CVE-2026-89862 \
     CVE-2026-74272 CVE-2026-43095"
-CVE_STATUS_WEB888_K_HW[status] = "not-applicable-config: a driver for hardware the board doesn't have, not built (bonding, vc4/v3d GPUs, Wi-Fi: CFG80211/MAC80211, NVMe, fbnic, libwx, stmmac, InfiniBand, Bluetooth, sparx5, qla2xxx, CXL, SoundWire SDCA, x86 coretemp, chipcap2, Intel SOF, saa7134, VFIO, mt76, ice all off)"
+CVE_STATUS_WEB888_K_HW[status] = "not-applicable-config: a driver for hardware the board doesn't have, not built (bonding, vc4/v3d GPUs, Wi-Fi: CFG80211/MAC80211, NVMe, fbnic, libwx, stmmac, InfiniBand, Bluetooth, sparx5, qla2xxx, CXL, SoundWire SDCA, x86 coretemp, chipcap2, Intel SOF, saa7134, VFIO, mt76, ice, USB audio, UFS all off)"
 CVE_STATUS_WEB888_K_FS = "CVE-2026-98250 CVE-2026-99756 CVE-2026-99679 CVE-2026-99369 CVE-2026-98960 CVE-2026-89772 CVE-2026-80899 CVE-2026-72377"
 CVE_STATUS_WEB888_K_FS[status] = "not-applicable-config: the file system or file server is not built (CONFIG_BTRFS_FS, EROFS_FS, AFS_FS, XFS_FS, NFSD off)"
 CVE_STATUS_WEB888_K_ARCH = "CVE-2026-99337 CVE-2026-99472 CVE-2026-99493 CVE-2026-99495 CVE-2026-99586 CVE-2026-99125 CVE-2026-97526 CVE-2026-98652 CVE-2026-90211 CVE-2026-93181 CVE-2026-98551"
@@ -196,3 +196,19 @@ CVE_STATUS[CVE-2026-143278] = "not-reachable: on unregistering a network device 
 CVE_STATUS_WEB888_K_SMB += "CVE-2026-143042 CVE-2026-143032"
 CVE_STATUS_WEB888_K_ARCH += "CVE-2026-143420"
 CVE_STATUS[CVE-2026-139188] = "not-applicable-config: traffic control is not built (CONFIG_NET_SCHED off), so no qdisc accounts GSO segments; nor are TUN or virtio_net, the usual sources of SKB_GSO_DODGY packets"
+# The scan of 2026-12-07: 320 new kernel CVEs; 6.18.67 fixes 292 (none
+# in the files where Xilinx's version is kept). The other 28 have no 6.18
+# fix yet; checked file by file against a build of this kernel with the
+# unit's /proc/config.gz: 27 in code it doesn't compile, one out of reach.
+CVE_STATUS_WEB888_K_BPF += "CVE-2026-143670 CVE-2026-143677 CVE-2026-143679 CVE-2026-143683 CVE-2026-143686 \
+    CVE-2026-143687 CVE-2026-143700 CVE-2026-143701 CVE-2026-143703"
+CVE_STATUS_WEB888_K_SCX += "CVE-2026-145915"
+CVE_STATUS_WEB888_K_AMD += "CVE-2026-143650 CVE-2026-143651 CVE-2026-143652 CVE-2026-143653 CVE-2026-143655"
+CVE_STATUS_WEB888_K_ARCH += "CVE-2026-143627 CVE-2026-143775"
+CVE_STATUS_WEB888_K_FS += "CVE-2026-143728"
+CVE_STATUS_WEB888_K_HW += "CVE-2026-143484 CVE-2026-143738 CVE-2026-143740 CVE-2026-143783 CVE-2026-143784"
+CVE_STATUS_GROUPS += "CVE_STATUS_WEB888_K_IPVS"
+CVE_STATUS_WEB888_K_IPVS = "CVE-2026-143470 CVE-2026-143471 CVE-2026-143574"
+CVE_STATUS_WEB888_K_IPVS[status] = "not-applicable-config: IPVS is not built (CONFIG_NETFILTER, IP_VS off)"
+CVE_STATUS[CVE-2026-143664] = "not-applicable-config: core scheduling is not built (CONFIG_SCHED_CORE off)"
+CVE_STATUS[CVE-2026-143483] = "not-reachable: ALSA timer slave instances are made through /dev/snd/timer or the sequencer; the board has no sound device and nothing opens the timer, and root is the only account with a login"

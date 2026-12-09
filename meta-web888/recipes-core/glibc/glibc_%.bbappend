@@ -18,3 +18,7 @@ CVE_STATUS[CVE-2010-4756] = "not-applicable-config: glob() with an attacker's pa
 # glibc's built-in UTF-8, UCS-2/4, ASCII and ISO-8859-1 converters
 CVE_STATUS[CVE-2026-121757] = "not-applicable-config: the CP949 (UHC) converter is a gconv module the image doesn't install"
 CVE_STATUS[CVE-2026-124024] = "not-applicable-config: the IBM1390/IBM1399 converters are gconv modules the image doesn't install"
+# The scan of 2026-12-09 (no fix on release/2.43/master yet)
+CVE_STATUS[CVE-2026-146838] = "not-applicable-config: the CP1255 and CP1258 converters are gconv modules the image doesn't install, and it has no yi_US locale"
+CVE_STATUS[CVE-2026-146837] = "not-reachable: needs an attacker who sets LANG for a program that calls catopen(); no service takes LANG from the network, and root is the only account with a login"
+CVE_STATUS[CVE-2026-136270] = "not-reachable: needs a local user who runs a setuid program with a crafted OUTPUT_CHARSET; root is the only account with a login"
