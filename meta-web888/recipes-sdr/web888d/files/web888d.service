@@ -17,8 +17,12 @@ EnvironmentFile=/etc/default/web888d
 EnvironmentFile=-/run/web888/web888d.env
 ExecStart=/usr/bin/web888d $WEB888D_ARGS $WEB888D_EXTRA
 ExecReload=/bin/kill -HUP $MAINPID
-Restart=on-failure
+# always: a server that ended without an error (a lost listener, say)
+# comes back too; a stop by systemctl is not a restart case
+Restart=always
 RestartSec=5
+# listeners and their sockets (systemd's default soft limit is 1024)
+LimitNOFILE=8192
 # its output in the journal as local7: systemd-netlogd leaves that out
 # when it forwards the system log ([syslog] system; web888d's own events
 # reach the server by themselves)

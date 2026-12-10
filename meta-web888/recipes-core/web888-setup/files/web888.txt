@@ -64,7 +64,9 @@
 # frp: frp_server is your VPS's frps (host:port, default port 7000),
 # frp_token its token, frp_remote_port the port frps opens for this unit
 # (the one its web server forwards to), frp_name the tunnel's name there
-# (default web888, unique per tunnel).
+# (default web888, unique per tunnel). On the VPS, give frps
+# proxyBindAddr = "127.0.0.1": by default it opens frp_remote_port to
+# everyone, plain HTTP past your web server (docs/frp.md).
 #frp_server = vps.example.org:7000
 #frp_token =
 #frp_remote_port = 18088

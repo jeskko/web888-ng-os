@@ -14,7 +14,7 @@ flowchart LR
 
 | | needs | the unit's connection | open on the server | client size |
 |---|---|---|---|---|
-| [frp](frp.md) | a VPS with `frps` and a web server | TLS (frp's default) | frps (7000), 80/443 | 13 MB |
+| [frp](frp.md) | a VPS with `frps` and a web server | TLS (frp's default: encrypted, the server known by the token, not by a certificate) | frps (7000), 80/443 | 13 MB |
 | [cloudflared](#cloudflared-cloudflare-tunnel) | a Cloudflare account and a domain on Cloudflare | TLS to Cloudflare | nothing (no server of your own) | 37 MB |
 | [rathole](#rathole) | a VPS with `rathole --server` and a web server | Noise (the server checked by its key) | rathole (2333), 80/443 | 1 MB |
 | [chisel](#chisel) | a VPS with `chisel server` and a web server | SSH in a WebSocket, through HTTPS | 80/443 only | 9 MB |

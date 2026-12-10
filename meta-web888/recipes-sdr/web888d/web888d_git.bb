@@ -11,9 +11,9 @@ SRC_URI = "git://github.com/jeskko/web888-ng.git;protocol=https;branch=main \
            file://web888d-safe.service \
            file://web888d.default \
            "
-# v0.22.0: the system log to a syslog server, an opt-in session log, RBU's times fixed
-SRCREV = "a5f6152aa1ee51bfdfdd1e808d1494520519b2f1"
-PV = "0.22.0"
+# v0.23.0: security fixes from an audit of the Internet-facing endpoints, the ADC clock locked to GPS
+SRCREV = "aa67cef841eb6c6a16b02ab3e4bd98cfa0e98f75"
+PV = "0.23.0"
 
 S = "${UNPACKDIR}/${BB_GIT_DEFAULT_DESTSUFFIX}"
 

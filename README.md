@@ -23,6 +23,7 @@ QEMU virtual Web-888) and [web888-ng](https://github.com/jeskko/web888-ng)
 
 | Release | web888d | What's new |
 |---|---|---|
+| v0.21.0 | v0.23.0 | Security fixes from an audit of the Internet-facing endpoints (the web listener, WebSocket limits, HPSDR sources, a waterfall crash, limits that hold); services restart on any exit; the ADC clock locked to GPS |
 | v0.20.1 | v0.22.0 | Security fixes: Dropbear 2026.95 (ECDSA host keys could leak through signing times), Linux 6.18.67; CVE statuses |
 | v0.20.0 | v0.22.0 | The system log to a syslog server (systemd-netlogd, `[syslog] system`), no BusyBox syslogd, ECDSA P-384 SSH host keys by default, RBU's times fixed |
 | v0.19.0 | v0.21.0 | The ADC clock from the time-code stations without GPS (`[timecode] correct_clock`), channelizer timestamps ~1 ms earlier (fixed), new admin tab layouts |

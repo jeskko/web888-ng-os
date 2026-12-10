@@ -12,8 +12,12 @@ After=config.mount
 EnvironmentFile=/etc/default/web888d
 ExecStart=/usr/bin/web888d $WEB888D_ARGS --safe
 ExecReload=/bin/kill -HUP $MAINPID
-Restart=on-failure
+# always: a server that ended without an error (a lost listener, say)
+# comes back too; a stop by systemctl is not a restart case
+Restart=always
 RestartSec=5
+# listeners and their sockets (systemd's default soft limit is 1024)
+LimitNOFILE=8192
 
 [Install]
 WantedBy=multi-user.target

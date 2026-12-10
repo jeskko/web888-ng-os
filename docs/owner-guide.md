@@ -42,9 +42,11 @@ that writes SD cards (Raspberry Pi Imager, balenaEtcher, `bmaptool` or
    * Tunnels, to reach the receiver from the Internet without opening a
      port on your router: [tunnels.md](tunnels.md).
 4. Save, eject, power the Web-888 off, put the card in, power on.
-5. After about half a minute, open `http://web888.local:8073` (or the
-   address your router gave the unit). The admin pages are under
-   `#/admin` (the gear icon).
+5. After about half a minute, open `https://web888.local:8073` (or the
+   address your router gave the unit). The certificate is the unit's
+   own, so the browser asks once; over `http://` the page works too,
+   but the admin password then crosses the network unencrypted. The
+   admin pages are under `#/admin` (the gear icon).
 6. On the admin page, set the station: **Configuration**, `station`
    (callsign, locator, the receiver's name and place), then **Backup**,
    **Download the settings** (§4).
@@ -132,7 +134,9 @@ Out to the Internet, each only when its setting is on:
 On the local network: DHCP (unless static), mDNS (`<hostname>.local`,
 UDP 5353), and the unit's own services: the web page and the admin pages
 on TCP 8073 (HTTP and HTTPS on the same port, with the unit's own
-certificate), HPSDR clients on UDP 1024 (`hpsdr.enabled`, on), SSH on
+certificate), HPSDR clients on UDP 1024 (`hpsdr.enabled`, on; HPSDR has
+no login, so only private and link-local addresses are answered:
+`hpsdr.allow`; never forward UDP 1024 from the Internet), SSH on
 TCP 22 only with a key in `web888.txt`, and NTP on UDP 123 only when
 **Admin → Clock → NTP for the local network** is on (`timesync.serve_lan`,
 off).
