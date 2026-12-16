@@ -13,7 +13,7 @@ SRC_URI = " \
     file://frpc.service \
 "
 # from the release's frp_sha256_checksums.txt
-SRC_URI[frp.sha256sum] = "a40116f15f2a05b7001f985f1f1ccb2570e2aa41329b06de76a82e71495786db"
+SRC_URI[frp.sha256sum] = "27ba350d20911d9280dd84c6bbca98169e432f5f0bfc5d5ba53af7997bf0598d"
 
 S = "${UNPACKDIR}/frp_${PV}_linux_arm_hf"
 

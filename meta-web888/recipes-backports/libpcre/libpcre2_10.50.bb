@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT
 # Backported from OpenEmbedded-Core master (34991d0, 2026-11-09) for CVE
 # fixes that wrynose doesn't have yet (licence lines in wrynose's "&"
-# syntax). Drop it when wrynose catches up.
+# syntax), then 10.49 -> 10.50 here (2026-12-15, security fixes; master
+# still has 10.49). Drop it when wrynose catches up.
 
 DESCRIPTION = "There are two major versions of the PCRE library. The \
 newest version is PCRE2, which is a re-working of the original PCRE \
@@ -24,7 +25,7 @@ SRC_URI = "${GITHUB_BASE_URI}/download/pcre2-${PV}/pcre2-${PV}.tar.bz2 \
 GITHUB_BASE_URI = "https://github.com/PCRE2Project/pcre2/releases"
 UPSTREAM_CHECK_REGEX = "releases/tag/pcre2-(?P<pver>\d+(\.\d+)+)$"
 
-SRC_URI[sha256sum] = "53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384"
+SRC_URI[sha256sum] = "7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d"
 
 CVE_PRODUCT = "pcre2"
 

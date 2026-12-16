@@ -3,6 +3,7 @@
 # 37f675a8bc, MIT), without meta-oe's dependencies: no PPS (pps-tools), no
 # editline in chronyc, no SysV init script, no seccomp filter. The image
 # has no meta-oe; drop this recipe if meta-networking is ever added.
+# 4.9: version and checksum as in meta-networking master's chrony_4.9.bb.
 
 SUMMARY = "Versatile implementation of the Network Time Protocol"
 DESCRIPTION = "chronyd keeps the system clock in time from NTP servers and \
@@ -17,7 +18,7 @@ SRC_URI = "https://chrony-project.org/releases/chrony-${PV}.tar.gz \
     file://chrony.conf \
     file://web888.conf \
 "
-SRC_URI[sha256sum] = "33ea8eb2a4daeaa506e8fcafd5d6d89027ed6f2f0609645c6f149b560d301706"
+SRC_URI[sha256sum] = "4924c6f530105bcd5b9e9e33c48a2ae1bfd889222c8480bc41601110efc864d0"
 
 # Despite './configure; make; make install', chrony doesn't use autotools.
 inherit systemd pkgconfig

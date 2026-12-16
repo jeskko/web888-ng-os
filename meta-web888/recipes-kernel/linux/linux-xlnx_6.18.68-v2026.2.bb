@@ -1,19 +1,19 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Xilinx's 2026.2 kernel (linux-xlnx xlnx_rebase_v6.18_LTS, 6.18.40; the
 # recipe as meta-xilinx's wrynose-next has it) with the stable updates up
-# to 6.18.67 on top: about 3400 of the CVEs open in 6.18.40 are fixed in
-# 6.18.41 to 6.18.67, which Xilinx hasn't merged yet (6.18.64: 205 more,
+# to 6.18.68 on top: about 3400 of the CVEs open in 6.18.40 are fixed in
+# 6.18.41 to 6.18.68, which Xilinx hasn't merged yet (6.18.64: 205 more,
 # 2026-11-20; 6.18.65: 7 of the 11 the scan of 2026-11-25 had open;
 # 6.18.66: 68 of the 102 new in the scan of 2026-11-30; 6.18.67: 292 of
-# the 320 new in the scan of 2026-12-07).
+# the 320 new in the scan of 2026-12-07; 6.18.68 on 2026-12-16).
 #
-# linux-6.18.67-stable.patch.xz is stable v6.18.67 merged into Xilinx's
+# linux-6.18.68-stable.patch.xz is stable v6.18.68 merged into Xilinx's
 # tag, as one commit; scripts/kernel-stable.sh makes it again from the two
 # public trees. Where Xilinx has its own version of a file and the merge
 # conflicts, Xilinx's file is kept and the stable changes to it are left
 # out (the list is in the patch's message). Drop this recipe when
 # meta-xilinx has a kernel at least this new.
-LINUX_VERSION = "6.18.67"
+LINUX_VERSION = "6.18.68"
 YOCTO_META ?= "git://git.yoctoproject.org/yocto-kernel-cache;type=kmeta;name=meta;branch=yocto-6.18;destsuffix=yocto-kmeta"
 KBRANCH = "xlnx_rebase_v6.18_LTS"
 SRCREV = "85261a88dc955839e3dabe5339b3a8d86ec545db"
@@ -32,8 +32,8 @@ PV .= "+v2026.2"
 # ours, then linux-xlnx.inc's own files (linux-xlnx-kmeta, ...) next to
 # it in meta-xilinx-core
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:${@os.path.dirname(bb.utils.which(d.getVar('BBPATH'), 'recipes-kernel/linux/linux-xlnx.inc'))}/linux-xlnx:"
-SRC_URI += "file://linux-6.18.67-stable.patch.xz"
-# the version check reads the Makefile: after the patch makes it 6.18.67
+SRC_URI += "file://linux-6.18.68-stable.patch.xz"
+# the version check reads the Makefile: after the patch makes it 6.18.68
 addtask kernel_version_sanity_check after do_patch
 
 # Fixed in stable after 6.18.40 only in files where Xilinx's version is
@@ -49,14 +49,14 @@ CVE_STATUS[CVE-2026-89788] = "not-applicable-config: ksmbd, the in-kernel SMB se
 CVE_STATUS[CVE-2026-142814] = "not-applicable-config: ksmbd (fs/smb/server) break notifications; not built (CONFIG_SMB_SERVER is not set)"
 CVE_STATUS[CVE-2026-142815] = "not-applicable-config: ksmbd (fs/smb/server) queued TCP writes; not built (CONFIG_SMB_SERVER is not set)"
 
-# Not fixed in 6.18.67 yet; the mainline fix applies as it is
+# Not fixed in 6.18.68 yet; the mainline fix applies as it is
 SRC_URI += "file://CVE-2026-72397.patch"
 
-# Not in 6.18.67 either (fixed in 7.2.10, 2026-11-29): slab sheaves (the
+# Not in 6.18.68 either (fixed in 7.2.10, 2026-11-29): slab sheaves (the
 # same change on 6.18's names). 6.18.67 has the other three of that
 # round (ext4 writeback, netlink groups, futex private hash).
 SRC_URI += "file://CVE-2026-98818.patch"
-# Not in 6.18.67 (fixed in 7.3.4/7.3.6, 2026-11-30): /proc pagemap and
+# Not in 6.18.68 (fixed in 7.3.4/7.3.6, 2026-11-30): /proc pagemap and
 # clear_refs on special PMDs (applies as it is; THP code, not compiled
 # here) and pinned-page leaks in bio_iov_iter_align_down() (on 6.18's
 # loop)
