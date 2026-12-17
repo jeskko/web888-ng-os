@@ -49,3 +49,7 @@ CVE_STATUS[CVE-2026-137992] = "not-reachable: duplicate ATTLIST declarations in 
 CVE_STATUS[CVE-2026-139881] = "not-reachable: the predictable hash salt comes only from the /dev/urandom fallback after short reads; built against glibc 2.43, expat takes its salt from arc4random_buf() (HAVE_ARC4RANDOM_BUF, glibc 2.36 and later) and leaves that path out; it also parses only dbus's and avahi's root-owned config files here"
 CVE_STATUS[CVE-2026-141595] = "not-reachable: quadratic CPU from an internal DTD with many #IMPLIED attributes followed by many start tags; libexpat parses only dbus's and avahi's root-owned config files here (no fixed release yet: 2.11.0 is the newest)"
 CVE_STATUS[CVE-2026-141596] = "not-reachable: needs a handler that suspends the parser (XML_StopParser resumable) inside a CDATA section within an internal entity; dbus and avahi never suspend, and parse only their own root-owned config files here"
+
+# The scan of 2026-12-17: fixed on master (PR #1575, 2026-12-16), not
+# released yet
+CVE_STATUS[CVE-2026-154165] = "not-reachable: needs an external entity subparser (an external DTD with parameter entities); expat's users here, dbus-daemon, its launch helper and avahi-daemon, set no external entity handler and create no subparser (their dynamic imports), and they parse only root's configuration files"

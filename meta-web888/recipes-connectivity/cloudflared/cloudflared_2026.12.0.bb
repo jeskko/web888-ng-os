@@ -35,3 +35,8 @@ do_install() {
 }
 
 COMPATIBLE_HOST = "arm.*-linux"
+
+# The CVE databases match these to every version: both are Windows only
+# and long fixed
+CVE_STATUS[CVE-2020-24356] = "not-applicable-platform: Windows only (configuration file search), fixed in 2020.8.1"
+CVE_STATUS[CVE-2023-1314] = "not-applicable-platform: the Windows 32-bit installer only, fixed in 2023.3.1"
