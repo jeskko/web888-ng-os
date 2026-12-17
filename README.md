@@ -23,6 +23,7 @@ QEMU virtual Web-888) and [web888-ng](https://github.com/jeskko/web888-ng)
 
 | Release | web888d | What's new |
 |---|---|---|
+| v0.21.3 | v0.23.1 | Security fixes: glibc (DNS responses with RES_NOAAAA, a regex double free), avahi's wide-area DNS-SD off; CVE statuses |
 | v0.21.2 | v0.23.1 | Security and package updates: curl 8.24.0, OpenSSL 3.5.10, PCRE2 10.50, glib and OE-Core fixes, Linux 6.18.68; chrony 4.9, frp 0.72.1, cloudflared 2026.12.0 |
 | v0.21.1 | v0.23.1 | The AGC no longer silences the audio for seconds after a click; zoomed waterfalls at half the CPU; the admin page behind a TLS proxy again |
 | v0.21.0 | v0.23.0 | Security fixes from an audit of the Internet-facing endpoints (the web listener, WebSocket limits, HPSDR sources, a waterfall crash, limits that hold); services restart on any exit; the ADC clock locked to GPS |
