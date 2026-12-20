@@ -233,3 +233,6 @@ CVE_STATUS[CVE-2026-146058] = "not-applicable-config: DAMON is not built (CONFIG
 CVE_STATUS[CVE-2026-146005] = "not-reachable: the watchdog's time left is readable only through the sysfs timeleft attribute, which is not built (CONFIG_WATCHDOG_SYSFS off); the ioctl needs /dev/watchdog, which systemd holds and only root can open"
 CVE_STATUS[CVE-2026-146134] = "not-reachable: RWF_ATOMIC on ext4 needs a block device with atomic writes; the SD card (MMC) has none, so ext4 refuses atomic writes here (XFS, the reflink case, is not built)"
 CVE_STATUS[CVE-2026-146023] = "ignored: the stall needs more than net.ipv6.route.gc_thresh (1024) cached IPv6 routes and grows with the CPUs waiting for the gc, two here: at most two gc runs back to back. The 7.3 fix doesn't apply to 6.18's ip6_fib.c; take it when 6.18 stable has it"
+# The scan of 2026-12-20 (v0.21.3): two new kernel CVEs, neither compiled.
+CVE_STATUS_WEB888_K_SMB += "CVE-2026-98318"
+CVE_STATUS[CVE-2026-146055] = "not-applicable-config: trace event filters (kernel/trace/trace_events_filter.c) are built only with event tracing, which needs ftrace; this kernel has none (CONFIG_FTRACE off, so no TRACING, EVENT_TRACING or tracefs; PERF_EVENTS has no tracepoint events without them)"
