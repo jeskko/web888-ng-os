@@ -196,6 +196,13 @@ check "still only root's" test "$(stat -c %a "$TOML")" = 600
 tunnel comment '[web] # the pages\nport = 80\n'
 check "[web] with a comment: no second table" tables
 check "[web] with a comment: 127.0.0.1 trusted" has '^trusted_proxies = \["127.0.0.1"\]' "$TOML"
+check "the default port" has ':127.0.0.1:8073' "$D/run/web888/chisel.env"
+check "the default port in the log" has 'web888.local:8073' "$LOG"
+tunnel port '[hpsdr]\nlisten = "0.0.0.0:1024"\n[web] # pages\nlisten = "0.0.0.0:8080"\n[x]\nlisten = "0.0.0.0:99"\n'
+check "another web port: the tunnel goes there" has ':127.0.0.1:8080' "$D/run/web888/chisel.env"
+check "another web port in the log" has 'web888.local:8080' "$LOG"
+tunnel port6 "[web]\n  listen='[::]:81' # all\n"
+check "an IPv6 address: its port" has ':127.0.0.1:81' "$D/run/web888/chisel.env"
 tunnel list '[web]\ntrusted_proxies = ["10.0.0.1"]\n'
 check "a list: 127.0.0.1 too" has '"10.0.0.1", "127.0.0.1"' "$TOML"
 tunnel lines '[web]\ntrusted_proxies = [\n"10.0.0.1"]\n'

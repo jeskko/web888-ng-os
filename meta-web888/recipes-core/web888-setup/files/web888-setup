@@ -47,6 +47,15 @@ DROPBEAR_ENV=$RUN/web888/dropbear.env
 DROPBEARKEY=${WEB888_DROPBEARKEY:-dropbearkey}
 NETIF=eth0
 
+# web888d's port: `listen` of its [web] table, else its default
+web_port() {
+	p=$(sed -n '/^[[:space:]]*\[[[:space:]]*web[[:space:]]*\]/,/^[[:space:]]*\[/ {
+		s/^[[:space:]]*listen[[:space:]]*=[[:space:]]*["'"'"'][^"'"'"']*:\([0-9]\{1,5\}\)["'"'"'].*/\1/p
+	}' "$TOML" 2>/dev/null | head -n 1)
+	echo "${p:-8073}"
+}
+WEB_PORT=$(web_port)
+
 CR=$(printf '\r')
 BOM=$(printf '\357\273\277')
 
@@ -89,7 +98,9 @@ boot_done() {
 # put_file NAME: stdin to NAME on the FAT (a copy, then a rename)
 put_file() {
 	boot_writable || { problem "can't write $(basename "$1") (the card is read-only?)"; return 1; }
-	cat > "$1.new" && mv -f "$1.new" "$1"
+	# (FAT has no journal: the copy is on the card before it takes the
+	# place of the old file, or a power cut could leave neither)
+	cat > "$1.new" && sync && mv -f "$1.new" "$1"
 }
 
 # ------------------------------------------------------------ the file
@@ -337,7 +348,7 @@ hostname_setting() {
 	if [ -z "${WEB888_BOOT:-}" ]; then
 		echo "$h" > /proc/sys/kernel/hostname
 	fi
-	say "hostname: $h (http://$h.local:8073)"
+	say "hostname: $h (http://$h.local:$WEB_PORT)"
 }
 
 # ------------------------------------------------------ the password
@@ -405,7 +416,7 @@ password_setting() {
 		return
 	fi
 	{
-		echo "Admin password for the web admin pages of http://$h.local:8073:"
+		echo "Admin password for the web admin pages of http://$h.local:$WEB_PORT:"
 		echo
 		echo "    $pw"
 		echo
@@ -646,8 +657,6 @@ FRP_TOML=$RUN/web888/frpc.toml
 CLOUDFLARED_ENV=$RUN/web888/cloudflared.env
 RATHOLE_TOML=$RUN/web888/rathole.toml
 CHISEL_ENV=$RUN/web888/chisel.env
-WEB_PORT=8073
-
 port_ok() {
 	case $1 in
 	'' | *[!0-9]*) return 1 ;;

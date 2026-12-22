@@ -194,12 +194,29 @@ Work down the list:
    computer plugged straight into the unit). See
    [safe-mode.md](safe-mode.md). Putting `safe = yes` in `web888.txt`
    starts it that way on purpose.
-4. **Nothing at all on the network, after the boot loader was written:**
+4. **The pages can't be reached or used, and a setting is the cause**
+   (saved on the page, or edited in the file by hand): SSH works without
+   them. Put your public key in `web888.txt` (`ssh_key = ssh-ed25519
+   AAAA...`), start the unit and:
+
+   ```sh
+   ssh root@web888.local
+   vi /config/web888d.toml            # correct the setting, or start over:
+   mv /config/web888d.toml /config/web888d.toml.old
+   systemctl restart web888d
+   ```
+
+   Starting over loses the page's settings and the passwords. Reboot
+   then instead of the restart: the boot makes a new admin password and
+   writes it to `web888-password.txt` on the card (or takes the one in
+   `web888.txt`). With `safe = yes` web888d starts whatever its `[web]`
+   settings are, on port 8073 when the configured address can't be used.
+5. **Nothing at all on the network, after the boot loader was written:**
    on a computer, rename `boot.bin.old` and `u-boot.img.old` on the
    `WEB888` drive to `boot.bin` and `u-boot.img` (replacing them).
-5. **Still nothing:** write the card image again (§1), put back your
+6. **Still nothing:** write the card image again (§1), put back your
    `web888.txt` settings and restore the settings backup (§4).
-6. **The stock firmware**, to check the hardware: the original card.
+7. **The stock firmware**, to check the hardware: the original card.
 
 A 3.3 V USB-serial adapter on the board's console UART (115200 8N1)
 shows how far a boot gets: `U-Boot SPL`, `U-Boot`, `web888: ADC clock
