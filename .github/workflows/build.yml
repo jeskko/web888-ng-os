@@ -27,6 +27,10 @@ jobs:
       - run: kas dump kas/web888.yml:kas/mirror.yml > /dev/null
         env:
           WEB888_MIRROR: http://mirror.invalid
+      # web888-setup and web888-boot-ok with stand-ins for the unit
+      - run: >
+          docker run --rm --network none --tmpfs /small:size=16k,mode=755
+          -v "$PWD:/os:ro" debian:stable-slim /os/scripts/test-setup.sh
 
   # Full image build on the project's self-hosted runner. Never runs for
   # pull requests (fork code must not reach the runner), and stays off

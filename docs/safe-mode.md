@@ -20,12 +20,14 @@ skimmers and their uploads, HPSDR. web888d runs with `--safe`.
 ## When
 
 * **By itself**, when neither root slot has tries left: each slot gets
-  three boots to bring web888d up (`docs/updates.md`), and after the last
+  three boots to bring web888d up (`docs/updates.md`; a boot that hasn't
+  after four minutes ends in a reboot by itself), and after the last
   of them the unit is in safe mode. From the boot after that, the boot
   loader also keeps the SDR driver from loading (`web888.safe=1` on the
   kernel command line) and takes the two slots in turn, in case one of
   them doesn't boot at all.
-* **Asked for**: `safe = yes` in `web888.txt` on the card.
+* **Asked for**: `safe = yes` in `web888.txt` on the card. This uses up
+  no tries.
 
 `web888-setup.log` on the card and the admin page say which.
 

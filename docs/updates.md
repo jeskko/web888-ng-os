@@ -37,9 +37,13 @@ reboot
   project's update key, and made for this hardware (`compatible=web888`).
   RAUC refuses anything else.
 * **The new slot boots first,** with three tries. If web888d runs for a
-  minute, the slot is marked good (`web888-boot-ok`). If the new system
-  doesn't come up, the unit goes back to the old slot after three boots.
-  The watchdog resets a hang.
+  minute without a restart, the slot is marked good (`web888-boot-ok`).
+  If the new system doesn't come up, the unit goes back to the old slot
+  after three boots. The watchdog resets a hang, and `web888-boot-ok`
+  reboots a unit whose web888d hasn't got there in four minutes: going
+  back takes about a quarter of an hour then. (Before the release after
+  v0.21.3 it didn't reboot: such a unit stayed up without its pages until
+  somebody restarted it.) A web888d stopped by hand causes no reboot.
   With no tries left in either slot the unit starts in safe mode
   ([safe-mode.md](safe-mode.md)): reachable, without the radio.
 * **Settings stay:** `web888.txt`, the admin password, the configuration

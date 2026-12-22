@@ -1,9 +1,8 @@
 [Unit]
-Description=Mark this root slot good once web888d runs
+Description=Mark this root slot good once web888d runs, reboot if it doesn't
 ConditionKernelCommandLine=rauc.slot
-# not in safe mode: the slots keep their tries as they are, so the unit
+# in safe mode too, where it neither marks the slot nor reboots: the unit
 # stays in safe mode until someone ends it (web888-safe leave) or updates
-ConditionPathExists=!/run/web888/safe
 After=web888d.service
 
 [Service]

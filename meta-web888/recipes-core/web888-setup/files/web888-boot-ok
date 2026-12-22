@@ -1,20 +1,101 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
-# web888-boot-ok: this boot's root slot is good once web888d has run for
-# a minute: its tries go back to 3 (U-Boot's boot chooser takes one at
-# every boot, recipes-bsp/u-boot/files/web888.env; "rauc status
-# mark-good").
-# A slot whose web888d never comes up runs out of tries after three
-# boots, and the other slot boots.
-slot=$(sed -n 's/.*rauc\.slot=\([AB]\).*/\1/p' /proc/cmdline)
+# web888-boot-ok: is this boot's root slot good? It is once web888d has
+# run for a minute without a restart: its tries go back to 3 (U-Boot's
+# boot chooser takes one at every boot,
+# recipes-bsp/u-boot/files/web888.env; "rauc status mark-good").
+#
+# If web888d doesn't get there in four minutes (it never starts, or keeps
+# ending), the unit reboots, which takes the next try: after three boots
+# the other slot boots, and with no tries left in either the unit starts
+# in safe mode (docs/safe-mode.md), so the reboots end. A web888d that
+# someone stopped is left alone: no reboot, and not marked good.
+#
+# In safe mode asked for in web888.txt the slot only gets back the try
+# this boot took: it says nothing about the slot.
+#
+# The paths, commands and times can be changed for tests.
+SAFE=${WEB888_SAFE:-/run/web888/safe}
+CMDLINE=${WEB888_CMDLINE:-/proc/cmdline}
+UPTIME=${WEB888_UPTIME:-/proc/uptime}
+GOOD_S=${WEB888_GOOD_S:-60}
+GIVE_UP_S=${WEB888_GIVE_UP_S:-240}
+STEP_S=${WEB888_STEP_S:-5}
+
+slot=$(sed -n 's/.*rauc\.slot=\([AB]\).*/\1/p' "$CMDLINE")
 [ -n "$slot" ] || exit 0
-sleep 60
-state=$(systemctl show -p ActiveState --value web888d)
-if [ "$state" != active ]; then
-	echo "web888-boot-ok: web888d is $state: slot $slot not marked good"
-	exit 1
-fi
 left=$(fw_printenv -n "BOOT_${slot}_LEFT" 2>/dev/null)
+
+if [ -e "$SAFE" ]; then
+	case $(cat "$SAFE") in
+	"safe = "*)
+		case $left in
+		0 | 1 | 2)
+			fw_setenv "BOOT_${slot}_LEFT" $((left + 1)) &&
+				echo "web888-boot-ok: safe mode from web888.txt: slot $slot keeps its tries ($((left + 1)))"
+			;;
+		esac
+		;;
+	esac
+	exit 0
+fi
+
+# seconds since the boot, as systemd's monotonic times
+now() { cut -d. -f1 "$UPTIME"; }
+
+# web888d's state: good, wait or stopped; $why says more
+check() {
+	state="" started=0 active=0 restarts=0
+	while IFS='=' read -r k v; do
+		case $k in
+		ActiveState) state=$v ;;
+		ExecMainStartTimestampMonotonic) started=$v ;;
+		ActiveEnterTimestampMonotonic) active=$v ;;
+		NRestarts) restarts=$v ;;
+		esac
+	done <<EOF
+$(systemctl show -p ActiveState,NRestarts,ExecMainStartTimestampMonotonic,ActiveEnterTimestampMonotonic web888d)
+EOF
+	why="web888d is ${state:-unknown}, $restarts restarts"
+	case $state in
+	active)
+		# (shell arithmetic is 32 bits on the unit: whole seconds)
+		since=${active%??????}
+		[ $(($(now) - ${since:-0})) -ge "$GOOD_S" ] && return 0
+		;;
+	inactive | failed)
+		# Restart=always: one that ran and is down was stopped by
+		# someone; one that never ran couldn't start
+		[ "${started:-0}" != 0 ] && return 2
+		why="web888d never started"
+		;;
+	esac
+	return 1
+}
+
+t0=$(now)
+stopped=0
+while :; do
+	check
+	case $? in
+	0) break ;;
+	1) stopped=0 ;;
+	2) stopped=$((stopped + 1)) ;;
+	esac
+	# twice in a row: not a moment between two of its starts
+	if [ $stopped -ge 2 ]; then
+		echo "web888-boot-ok: web888d was stopped: slot $slot not marked good"
+		exit 0
+	fi
+	if [ $(($(now) - t0)) -ge "$GIVE_UP_S" ]; then
+		echo "web888-boot-ok: $why: slot $slot not marked good (tries left: ${left:-?}); rebooting for the next try"
+		sync
+		systemctl reboot
+		exit 1
+	fi
+	sleep "$STEP_S"
+done
+
 # through RAUC, which also records it in its slot status (system.conf:
 # boot-attempts=3); fw_setenv if RAUC can't
 if rauc status mark-good booted > /dev/null 2>&1; then

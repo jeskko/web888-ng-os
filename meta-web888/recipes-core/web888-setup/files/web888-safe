@@ -16,7 +16,7 @@ status)
 	fi
 	;;
 leave)
-	if grep -qi '^[[:space:]]*safe[[:space:]]*=[[:space:]]*\(yes\|on\|true\|1\)' /boot/web888.txt 2>/dev/null; then
+	if grep -qi "^[^#[:alnum:]]*safe[[:space:]]*=[[:space:]]*[\"']\{0,1\}\(yes\|on\|true\|1\)" /boot/web888.txt 2>/dev/null; then
 		echo "web888-safe: web888.txt on the card says safe = yes: remove that line first" >&2
 		exit 1
 	fi

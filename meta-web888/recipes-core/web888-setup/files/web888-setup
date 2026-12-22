@@ -175,6 +175,10 @@ ipv4() {
 	IFS=$old_ifs
 	[ $# = 4 ] || return 1
 	for o; do
+		# no leading zeros: networkd takes 001 for no address
+		case $o in
+		0?*) return 1 ;;
+		esac
 		[ ${#o} -le 3 ] && [ "$o" -le 255 ] || return 1
 	done
 }
@@ -185,7 +189,7 @@ ipv4_prefix() {
 	esac
 	p=${1#*/}
 	case $p in
-	'' | *[!0-9]*) return 1 ;;
+	'' | 0* | *[!0-9]*) return 1 ;;
 	esac
 	[ "$p" -ge 1 ] && [ "$p" -le 32 ] && ipv4 "${1%/*}"
 }
@@ -365,7 +369,7 @@ mark_taken() {
 	end=""
 	grep -q "$CR\$" "$TXT" && end=$CR
 	pat=$(any_case "$1")
-	sed "s/^\\([[:space:]]*$pat[[:space:]]*=\\).*\$/\\1 (set)$end/" "$TXT" | put_file "$TXT"
+	sed "s/^\\(\\($BOM\\)\\{0,1\\}[[:space:]]*$pat[[:space:]]*=\\).*\$/\\1 (set)$end/" "$TXT" | put_file "$TXT"
 }
 mark_password_taken() { mark_taken admin_password; }
 
@@ -520,11 +524,21 @@ host_key_setting() {
 			f=$(hostkey_file "$t")
 			[ -s "$f" ] && args="$args -r $f" && served="$served, $t" && want="$want $t"
 		done
-		if [ -z "$args" ]; then
-			problem "SSH host keys: none; SSH won't answer"
-			return 0
+		if [ -n "$args" ]; then
+			problem "SSH host keys: the ones the unit has instead"
+		else
+			# the configuration partition is missing or full: a key for
+			# this boot, so that the unit can still be reached
+			HOSTKEY_DIR=$RUN/web888/ssh-host
+			mkdir -p "$HOSTKEY_DIR" && chmod 700 "$HOSTKEY_DIR"
+			if ! make_hostkey "$HOSTKEY_DEFAULT"; then
+				problem "SSH host keys: none; SSH won't answer"
+				return 0
+			fi
+			args=" -r $(hostkey_file "$HOSTKEY_DEFAULT")"
+			served=", $HOSTKEY_DEFAULT (made now)" want=$HOSTKEY_DEFAULT
+			problem "SSH host key: for this boot only (the configuration partition can't be written); SSH clients will warn"
 		fi
-		problem "SSH host keys: the ones the unit has instead"
 	fi
 	printf 'DROPBEAR_HOSTKEY_ARGS=%s\n' "${args# }" > "$DROPBEAR_ENV"
 	say "SSH host keys: ${served#, }"
@@ -709,6 +723,18 @@ private() {
 # the visitor's address from X-Forwarded-For (set by the VPS's web server
 # or by Cloudflare) only from trusted proxies. Without this every visitor
 # would count as one address in the per-address limits.
+replace_toml() { # stdin, longer than what's there: web888d's configuration
+	# (a full partition cuts the copy short: then the old one stays)
+	if (umask 077; cat > "$TOML.new") &&
+		[ "$(wc -c < "$TOML.new")" -gt "$(wc -c < "$TOML")" ] && sync &&
+		mv -f "$TOML.new" "$TOML"; then
+		return 0
+	fi
+	rm -f "$TOML.new"
+	return 1
+}
+# its [web] line, with a comment or not
+WEB_TABLE='^[[:space:]]*\[[[:space:]]*web[[:space:]]*\][[:space:]]*\(#.*\)\{0,1\}$'
 trust_loopback() {
 	if grep '^[[:space:]]*trusted_proxies[[:space:]]*=' "$TOML" 2>/dev/null | grep -q '127\.0\.0\.1'; then
 		return
@@ -719,26 +745,23 @@ trust_loopback() {
 		sed -e 's/^\([[:space:]]*trusted_proxies[[:space:]]*=[[:space:]]*\[\)[[:space:]]*\]/\1"127.0.0.1"]/' \
 			-e t \
 			-e 's/^\([[:space:]]*trusted_proxies[[:space:]]*=[[:space:]]*\[[^]]*[^][:space:]]\)[[:space:]]*\]/\1, "127.0.0.1"]/' \
-			"$TOML" > "$TOML.new"
-		if grep '^[[:space:]]*trusted_proxies' "$TOML.new" | grep -q '127\.0\.0\.1' && mv -f "$TOML.new" "$TOML"; then
+			"$TOML" | replace_toml
+		if grep '^[[:space:]]*trusted_proxies' "$TOML" | grep -q '127\.0\.0\.1'; then
 			say "tunnel: 127.0.0.1 added to trusted_proxies in web888d's configuration"
 		else
-			rm -f "$TOML.new"
-			problem "tunnel: trusted_proxies in $TOML is not a one-line list: add \"127.0.0.1\" yourself, or visitors count as one address in the limits"
+			problem "tunnel: couldn't change trusted_proxies in $TOML (not a one-line list, or no space): add \"127.0.0.1\" yourself, or visitors count as one address in the limits"
 		fi
 		return
 	fi
-	[ -f "$TOML" ] || : > "$TOML"
-	if grep -q '^\[web\][[:space:]]*$' "$TOML"; then
-		sed 's/^\[web\][[:space:]]*$/&\
-trusted_proxies = ["127.0.0.1"]/' "$TOML" > "$TOML.new"
+	[ -f "$TOML" ] || (umask 077; : > "$TOML")
+	if grep -q "$WEB_TABLE" "$TOML"; then
+		sed "s/$WEB_TABLE/&\\
+trusted_proxies = [\"127.0.0.1\"]/" "$TOML"
 	else
-		{
-			cat "$TOML"
-			printf '\n[web]\ntrusted_proxies = ["127.0.0.1"]\n'
-		} > "$TOML.new"
-	fi
-	if mv -f "$TOML.new" "$TOML"; then
+		cat "$TOML"
+		printf '\n[web]\ntrusted_proxies = ["127.0.0.1"]\n'
+	fi | replace_toml
+	if grep '^trusted_proxies' "$TOML" 2>/dev/null | grep -q '127\.0\.0\.1'; then
 		say "tunnel: trusted_proxies = [\"127.0.0.1\"] added to web888d's configuration"
 	else
 		problem "tunnel: couldn't add trusted_proxies to $TOML: visitors count as one address in the limits"
