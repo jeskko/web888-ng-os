@@ -218,9 +218,9 @@ not checked; with `https://` its certificate still is.
 
 The recipes pin each release by its SHA-256.
 
-* frp 0.71.1: https://github.com/fatedier/frp/releases/tag/v0.71.1
-  (`frp_0.71.1_linux_arm_hf.tar.gz`).
-* cloudflared 2026.10.1: https://github.com/cloudflare/cloudflared/releases/tag/2026.10.1
+* frp 0.72.1: https://github.com/fatedier/frp/releases/tag/v0.72.1
+  (`frp_0.72.1_linux_arm_hf.tar.gz`).
+* cloudflared 2026.12.0: https://github.com/cloudflare/cloudflared/releases/tag/2026.12.0
   (`cloudflared-linux-armhf`). The token can also come from the
   `TUNNEL_TOKEN` variable, which the unit uses.
 * rathole 0.5.0: https://github.com/rapiz1/rathole/releases/tag/v0.5.0

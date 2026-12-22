@@ -50,7 +50,7 @@ now means testers' cards can later be updated in place.
 What the stock FSBL does that we must do ourselves:
 
 * **The Si5351** (the ADC clock): the stock FSBL programs it over I2C.
-  Today our chain-loaded image inherits that setting. Ours sets it either in
+  A chain-loaded image inherits that setting. Ours sets it either in
   the DT, via the kernel's `clk-si5351` driver, or with a small boot-time
   step before `web888d`, and checks for 122.88 MHz with the PLL locked.
 * **DDR and MIO settings**: from our block design's PS7 configuration. We

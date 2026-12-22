@@ -18,9 +18,8 @@ Added in web888-ng-os after v0.2.0 (the `frp` recipe, `frpc.service`, the
 `frp_*` settings of `web888-setup`). Tested on a Web-888 (2026-10-30) with
 the pieces patched into a v0.2.0 image: `web888-setup` took the settings,
 frpc logged in to the VPS's frps and the VPS reached web888d through the
-tunnel. The recipe itself has not been built with Yocto yet. The
-settings logic is also tested on the host (`frpc verify` accepts the
-generated file).
+tunnel. The images have had the recipe since then. The settings logic is
+also tested on the host (`frpc verify` accepts the generated file).
 
 ## 1. On the card: `web888.txt`
 
@@ -75,7 +74,7 @@ to anyone, past your HTTPS. If the web server runs in a container and
 reaches the host through the Docker bridge, bind to the bridge's address
 instead, or block the port from outside in the firewall. Only port 7000
 (frps) and 80/443 need to be open. frpc and frps should be close in version (the unit has frp
-**0.71.1**; configurations are TOML, which needs 0.52 or newer).
+**0.72.1** since os v0.21.2; configurations are TOML, which needs 0.52 or newer).
 
 nginx, as a site of its own (HTTPS with your certificate, e.g. certbot):
 
@@ -139,8 +138,8 @@ this one another `frp_name` and `frp_remote_port`.
 
 ## Sources (checked 2026-10-30)
 
-* frp releases and checksums: https://github.com/fatedier/frp/releases/tag/v0.71.1
-  (`frp_0.71.1_linux_arm_hf.tar.gz`, SHA-256 in `frp_sha256_checksums.txt`;
+* frp releases and checksums: https://github.com/fatedier/frp/releases/tag/v0.72.1
+  (`frp_0.72.1_linux_arm_hf.tar.gz`, SHA-256 in `frp_sha256_checksums.txt`;
   the recipe pins it).
 * frp configuration (TOML): https://gofrp.org/en/docs/reference/client-configures/
   (`loginFailExit`, `auth.*`, `[[proxies]]`).
