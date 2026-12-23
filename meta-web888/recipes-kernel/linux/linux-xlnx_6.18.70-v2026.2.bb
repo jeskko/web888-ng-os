@@ -1,19 +1,21 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Xilinx's 2026.2 kernel (linux-xlnx xlnx_rebase_v6.18_LTS, 6.18.40; the
 # recipe as meta-xilinx's wrynose-next has it) with the stable updates up
-# to 6.18.68 on top: about 3400 of the CVEs open in 6.18.40 are fixed in
-# 6.18.41 to 6.18.68, which Xilinx hasn't merged yet (6.18.64: 205 more,
+# to 6.18.70 on top: about 3400 of the CVEs open in 6.18.40 are fixed in
+# 6.18.41 to 6.18.70, which Xilinx hasn't merged yet (6.18.64: 205 more,
 # 2026-11-20; 6.18.65: 7 of the 11 the scan of 2026-11-25 had open;
 # 6.18.66: 68 of the 102 new in the scan of 2026-11-30; 6.18.67: 292 of
-# the 320 new in the scan of 2026-12-07; 6.18.68 on 2026-12-16).
+# the 320 new in the scan of 2026-12-07; 6.18.68 on 2026-12-16;
+# 6.18.69: 453 of the 494 new in the scan of 2026-12-23, 6.18.70 only
+# takes two of its changes back, no CVE fix among them).
 #
-# linux-6.18.68-stable.patch.xz is stable v6.18.68 merged into Xilinx's
+# linux-6.18.70-stable.patch.xz is stable v6.18.70 merged into Xilinx's
 # tag, as one commit; scripts/kernel-stable.sh makes it again from the two
 # public trees. Where Xilinx has its own version of a file and the merge
 # conflicts, Xilinx's file is kept and the stable changes to it are left
 # out (the list is in the patch's message). Drop this recipe when
 # meta-xilinx has a kernel at least this new.
-LINUX_VERSION = "6.18.68"
+LINUX_VERSION = "6.18.70"
 YOCTO_META ?= "git://git.yoctoproject.org/yocto-kernel-cache;type=kmeta;name=meta;branch=yocto-6.18;destsuffix=yocto-kmeta"
 KBRANCH = "xlnx_rebase_v6.18_LTS"
 SRCREV = "85261a88dc955839e3dabe5339b3a8d86ec545db"
@@ -32,8 +34,8 @@ PV .= "+v2026.2"
 # ours, then linux-xlnx.inc's own files (linux-xlnx-kmeta, ...) next to
 # it in meta-xilinx-core
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:${@os.path.dirname(bb.utils.which(d.getVar('BBPATH'), 'recipes-kernel/linux/linux-xlnx.inc'))}/linux-xlnx:"
-SRC_URI += "file://linux-6.18.68-stable.patch.xz"
-# the version check reads the Makefile: after the patch makes it 6.18.68
+SRC_URI += "file://linux-6.18.70-stable.patch.xz"
+# the version check reads the Makefile: after the patch makes it 6.18.70
 addtask kernel_version_sanity_check after do_patch
 
 # Fixed in stable after 6.18.40 only in files where Xilinx's version is
@@ -49,14 +51,11 @@ CVE_STATUS[CVE-2026-89788] = "not-applicable-config: ksmbd, the in-kernel SMB se
 CVE_STATUS[CVE-2026-142814] = "not-applicable-config: ksmbd (fs/smb/server) break notifications; not built (CONFIG_SMB_SERVER is not set)"
 CVE_STATUS[CVE-2026-142815] = "not-applicable-config: ksmbd (fs/smb/server) queued TCP writes; not built (CONFIG_SMB_SERVER is not set)"
 
-# Not fixed in 6.18.68 yet; the mainline fix applies as it is
-SRC_URI += "file://CVE-2026-72397.patch"
-
-# Not in 6.18.68 either (fixed in 7.2.10, 2026-11-29): slab sheaves (the
+# Not in 6.18.70 (fixed in 7.2.10, 2026-11-29): slab sheaves (the
 # same change on 6.18's names). 6.18.67 has the other three of that
 # round (ext4 writeback, netlink groups, futex private hash).
 SRC_URI += "file://CVE-2026-98818.patch"
-# Not in 6.18.68 (fixed in 7.3.4/7.3.6, 2026-11-30): /proc pagemap and
+# Not in 6.18.70 (fixed in 7.3.4/7.3.6, 2026-11-30): /proc pagemap and
 # clear_refs on special PMDs (applies as it is; THP code, not compiled
 # here) and pinned-page leaks in bio_iov_iter_align_down() (on 6.18's
 # loop)
@@ -114,7 +113,7 @@ CVE_STATUS_WEB888_K_HW = "CVE-2026-139079 CVE-2026-139084 CVE-2026-139402 CVE-20
     CVE-2026-98338 CVE-2026-98333 CVE-2026-98332 CVE-2026-98815 CVE-2026-98814 CVE-2026-98153 CVE-2023-6238 \
     CVE-2026-98617 CVE-2026-98562 CVE-2026-98288 CVE-2026-98355 CVE-2026-98292 CVE-2026-90098 CVE-2026-89862 \
     CVE-2026-74272 CVE-2026-43095"
-CVE_STATUS_WEB888_K_HW[status] = "not-applicable-config: a driver for hardware the board doesn't have, not built (bonding, vc4/v3d GPUs, Wi-Fi: CFG80211/MAC80211, NVMe, fbnic, libwx, stmmac, InfiniBand, Bluetooth, sparx5, qla2xxx, CXL, SoundWire SDCA, x86 coretemp, chipcap2, Intel SOF, saa7134, VFIO, mt76, ice, USB audio, UFS all off)"
+CVE_STATUS_WEB888_K_HW[status] = "not-applicable-config: a driver for hardware the board doesn't have, not built (bonding, vc4/v3d GPUs, Wi-Fi: CFG80211/MAC80211, NVMe, fbnic, libwx, stmmac, InfiniBand, Bluetooth, sparx5, qla2xxx, CXL, SoundWire SDCA, x86 coretemp, chipcap2, Intel SOF, saa7134, VFIO, mt76, ice, mlx5, USB audio, UFS, Qualcomm FastRPC, Versal NET EDAC, joysticks all off)"
 CVE_STATUS_WEB888_K_FS = "CVE-2026-98250 CVE-2026-99756 CVE-2026-99679 CVE-2026-99369 CVE-2026-98960 CVE-2026-89772 CVE-2026-80899 CVE-2026-72377"
 CVE_STATUS_WEB888_K_FS[status] = "not-applicable-config: the file system or file server is not built (CONFIG_BTRFS_FS, EROFS_FS, AFS_FS, XFS_FS, NFSD off)"
 CVE_STATUS_WEB888_K_ARCH = "CVE-2026-99337 CVE-2026-99472 CVE-2026-99493 CVE-2026-99495 CVE-2026-99586 CVE-2026-99125 CVE-2026-97526 CVE-2026-98652 CVE-2026-90211 CVE-2026-93181 CVE-2026-98551"
@@ -236,3 +235,33 @@ CVE_STATUS[CVE-2026-146023] = "ignored: the stall needs more than net.ipv6.route
 # The scan of 2026-12-20 (v0.21.3): two new kernel CVEs, neither compiled.
 CVE_STATUS_WEB888_K_SMB += "CVE-2026-98318"
 CVE_STATUS[CVE-2026-146055] = "not-applicable-config: trace event filters (kernel/trace/trace_events_filter.c) are built only with event tracing, which needs ftrace; this kernel has none (CONFIG_FTRACE off, so no TRACING, EVENT_TRACING or tracefs; PERF_EVENTS has no tracepoint events without them)"
+# The scan of 2026-12-23 (v0.21.3): 494 new kernel CVEs. 6.18.69 fixes 453
+# (none in the files where Xilinx's version is kept), 12 are to be fixed
+# in 6.18.71 and 29 have no 6.18 fix yet. Those 41, checked file by file
+# against a build of this kernel with the unit's /proc/config.gz: 33 in
+# code it doesn't compile, eight built but not in use or out of reach.
+CVE_STATUS_WEB888_K_SMB += "CVE-2026-146257 CVE-2026-146259 CVE-2026-146263 CVE-2026-146264 CVE-2026-146266 \
+    CVE-2026-146267 CVE-2026-146268"
+CVE_STATUS_WEB888_K_HW += "CVE-2026-139082 CVE-2026-139085 CVE-2026-146303 CVE-2026-146353 CVE-2026-146364 \
+    CVE-2026-146365 CVE-2026-157541 CVE-2026-157577 CVE-2026-157580 CVE-2026-157599 CVE-2026-157600 \
+    CVE-2026-157601 CVE-2026-157651"
+CVE_STATUS_WEB888_K_AMD += "CVE-2026-146249"
+CVE_STATUS_WEB888_K_FS += "CVE-2026-157483"
+CVE_STATUS_WEB888_K_SCX += "CVE-2026-157509"
+CVE_STATUS_WEB888_K_MM += "CVE-2026-146367"
+CVE_STATUS_WEB888_K_MPTCP += "CVE-2026-146287"
+CVE_STATUS_WEB888_K_BPF += "CVE-2026-157587"
+CVE_STATUS_GROUPS += "CVE_STATUS_WEB888_K_AMT"
+CVE_STATUS_WEB888_K_AMT = "CVE-2026-157527 CVE-2026-157528 CVE-2026-157529 CVE-2026-157530"
+CVE_STATUS_WEB888_K_AMT[status] = "not-applicable-config: automatic multicast tunneling is not built (CONFIG_AMT off)"
+CVE_STATUS[CVE-2026-157667] = "not-applicable-config: virtual machine sockets are not built (CONFIG_VSOCKETS off)"
+CVE_STATUS[CVE-2026-146319] = "not-applicable-config: virtiofs and FUSE are not built (CONFIG_VIRTIO_FS, FUSE_FS off)"
+CVE_STATUS[CVE-2026-157452] = "not-applicable-config: the ALSA sequencer is not built (CONFIG_SND_SEQUENCER off)"
+CVE_STATUS[CVE-2026-156728] = "not-applicable-config: xHCI is not built (CONFIG_USB_XHCI_HCD, USB_XHCI_SIDEBAND off); Zynq-7000 has ChipIdea USB 2.0"
+CVE_STATUS[CVE-2026-146381] = "not-applicable-config: the legacy PCI I/O files are not built (HAVE_PCI_LEGACY, which 32-bit ARM doesn't define), nor is lockdown (CONFIG_SECURITY off); the board has no PCI"
+CVE_STATUS[CVE-2026-157692] = "not-applicable-config: needs registered buffers in huge pages of 4 GiB or more; huge pages are not built (CONFIG_HUGETLBFS, TRANSPARENT_HUGEPAGE off) and this is a 32-bit system"
+CVE_STATUS[CVE-2026-157693] = "not-applicable-config: what a busy SQPOLL thread holds up is attaching BPF trampolines and removing ftrace ops; neither is built (CONFIG_BPF_SYSCALL, FTRACE off)"
+CVE_STATUS[CVE-2026-157628] = "not-applicable-config: needs a driver that has fewer receive queues after its XDP program is removed at unregistering, as virtio_net (CONFIG_VIRTIO_NET off); XDP programs can't be loaded here (CONFIG_BPF_SYSCALL off)"
+CVE_STATUS[CVE-2026-157496] = "not-reachable: a program's own data in a file it zeroes with fallocate(FALLOC_FL_ZERO_RANGE) up to its unaligned end; the one writable ext4 (/config) holds settings that root's services write, web888d without that call"
+CVE_STATUS[CVE-2026-157637] = "not-reachable: needs the program that owns a listening TCP socket to shutdown() it and listen() on it again while a SYN comes in; the unit's listeners (systemd's for SSH, systemd-resolved, web888d) don't, and root is the only account with a login"
+CVE_STATUS[CVE-2026-157697] = "not-reachable: system.* attributes on an overlay whose upper layer takes them (f2fs, NTFS, FUSE; none built); the image's upper layers are tmpfs, which has only the POSIX ACLs, and those are checked"

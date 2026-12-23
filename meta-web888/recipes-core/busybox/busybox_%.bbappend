@@ -16,3 +16,7 @@ CVE_STATUS[CVE-2026-92205] = "not-reachable: needs a crafted archive extracted o
 # no ftpd or tftpd link, none in the binary's applet list).
 CVE_STATUS[CVE-2026-136411] = "not-applicable-config: tftpd, which this busybox doesn't build (only the tftp client)"
 CVE_STATUS[CVE-2026-136442] = "not-applicable-config: ftpd, which this busybox doesn't build"
+# The scan of 2026-12-23 (no fixed release yet; 1.38.0 has them too)
+CVE_STATUS[CVE-2026-157324] = "not-applicable-config: httpd, which this busybox doesn't build"
+CVE_STATUS[CVE-2026-157325] = "not-reachable: needs wget run with a password in its URL; no service or script of the image runs wget, and only root can run commands"
+CVE_STATUS[CVE-2026-108119] = "not-reachable: needs a crafted tar archive extracted on the unit; no service extracts archives, and only root can run commands"
