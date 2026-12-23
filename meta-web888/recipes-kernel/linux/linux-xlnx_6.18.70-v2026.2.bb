@@ -265,3 +265,8 @@ CVE_STATUS[CVE-2026-157628] = "not-applicable-config: needs a driver that has fe
 CVE_STATUS[CVE-2026-157496] = "not-reachable: a program's own data in a file it zeroes with fallocate(FALLOC_FL_ZERO_RANGE) up to its unaligned end; the one writable ext4 (/config) holds settings that root's services write, web888d without that call"
 CVE_STATUS[CVE-2026-157637] = "not-reachable: needs the program that owns a listening TCP socket to shutdown() it and listen() on it again while a SYN comes in; the unit's listeners (systemd's for SSH, systemd-resolved, web888d) don't, and root is the only account with a login"
 CVE_STATUS[CVE-2026-157697] = "not-reachable: system.* attributes on an overlay whose upper layer takes them (f2fs, NTFS, FUSE; none built); the image's upper layers are tmpfs, which has only the POSIX ACLs, and those are checked"
+# Two that 6.18.69 brought in with its fixes (CVE-2026-142911 has no 6.18
+# fix yet, -99499's is in 6.18.71): only btrfs reads with page faults off,
+# as the first needs; the second is s390's PCI.
+CVE_STATUS_WEB888_K_FS += "CVE-2026-142911"
+CVE_STATUS_WEB888_K_ARCH += "CVE-2026-99499"
