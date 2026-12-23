@@ -11,9 +11,9 @@ SRC_URI = "git://github.com/jeskko/web888-ng.git;protocol=https;branch=main \
            file://web888d-safe.service \
            file://web888d.default \
            "
-# v0.23.1: AGC recovery after clicks, lighter zoomed views, the origin check behind a TLS proxy
-SRCREV = "abd242e7898d6755a2b764f0bbca9c8bc9cb7c8e"
-PV = "0.23.1"
+# v0.24.0: lighter FT8/FT4 skimmers, times right over midnight, the TDoA page, the review's fixes
+SRCREV = "c3d733fbd0ad5f08662dab17d6fb78d0ab50ec89"
+PV = "0.24.0"
 
 S = "${UNPACKDIR}/${BB_GIT_DEFAULT_DESTSUFFIX}"
 
