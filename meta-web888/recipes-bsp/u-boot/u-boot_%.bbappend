@@ -38,3 +38,7 @@ CVE_STATUS_WEB888_UBOOT_NET[status] = "not-applicable-config: U-Boot is built wi
 CVE_STATUS[CVE-2026-71974] = "not-applicable-config: the Android boot method is not built (only efi, efi_mgr and extlinux bootmeths)"
 CVE_STATUS[CVE-2026-71972] = "not-applicable-config: U-Boot is built without video or BMP support"
 CVE_STATUS[CVE-2026-71973] = "not-reachable: U-Boot reads SquashFS only from the rootfs slots, which RAUC writes from signed bundles; a crafted image needs root or the SD card in hand, and with either U-Boot itself can be replaced"
+# The scan of 2026-12-24 (up to 2027.01-rc5; no fixes in the branch yet)
+CVE_STATUS[CVE-2026-158994] = "not-applicable-config: U-Boot is built without btrfs"
+CVE_STATUS[CVE-2026-158995] = "not-applicable-config: U-Boot is built without cramfs"
+CVE_STATUS[CVE-2026-158996] = "not-reachable: needs a crafted SquashFS image; U-Boot reads files only from the FAT and the rootfs slots, which RAUC writes from signed bundles; writing another one needs root or the SD card in hand, and with either U-Boot itself can be replaced"

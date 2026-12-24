@@ -20,3 +20,11 @@ CVE_STATUS[CVE-2026-136442] = "not-applicable-config: ftpd, which this busybox d
 CVE_STATUS[CVE-2026-157324] = "not-applicable-config: httpd, which this busybox doesn't build"
 CVE_STATUS[CVE-2026-157325] = "not-reachable: needs wget run with a password in its URL; no service or script of the image runs wget, and only root can run commands"
 CVE_STATUS[CVE-2026-108119] = "not-reachable: needs a crafted tar archive extracted on the unit; no service extracts archives, and only root can run commands"
+# The scan of 2026-12-24 (no fixes in the branch yet). Checked in the
+# image's binaries too: no TLS code, no httpd applet, no romfs magic, and
+# the C library's getpwnam() and getgrnam().
+CVE_STATUS[CVE-2026-88830] = "not-applicable-config: BusyBox's own TLS code, which this busybox doesn't build (CONFIG_TLS off)"
+CVE_STATUS[CVE-2026-88831] = "not-applicable-config: httpd, which this busybox doesn't build"
+CVE_STATUS[CVE-2026-88834] = "not-applicable-config: httpd, which this busybox doesn't build"
+CVE_STATUS[CVE-2026-88832] = "not-applicable-config: the romfs volume ID, which this busybox doesn't build (CONFIG_FEATURE_VOLUMEID_ROMFS off)"
+CVE_STATUS[CVE-2026-88839] = "not-applicable-config: BusyBox's own passwd and group parser, which this busybox doesn't build (CONFIG_USE_BB_PWD_GRP off: glibc's)"
