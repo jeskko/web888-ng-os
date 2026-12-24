@@ -10,8 +10,9 @@ LIC_FILES_CHKSUM = "file://web888_sdr.c;beginline=1;endline=1;md5=7226e442a172bc
 SRC_URI = "git://github.com/jeskko/web888-ng-hw.git;protocol=https;branch=main \
            file://90-web888-sdr.rules \
            "
-# web888-ng-hw v0.6.0 (ZSDR_PPS_STAMP; works with older bitstreams too)
-SRCREV = "f277f4e1bb8508502ddbd99c7ab97ad054082f8e"
+# web888-ng-hw v0.7.0 (64 tuner users, mapped rings, ZSDR_CAPTURE; works
+# with older bitstreams too; its channelizers need this driver)
+SRCREV = "0481bb8dcecf802597841023c8c321ef5445a656"
 PV = "0.1+git"
 
 S = "${UNPACKDIR}/${BB_GIT_DEFAULT_DESTSUFFIX}/driver"

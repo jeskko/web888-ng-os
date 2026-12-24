@@ -42,7 +42,7 @@ emulator can't check.
      Without a key, SSH is off.
    * `bitstream = standard`: the standard bitstream (12 receivers),
      instead of the channelizer, the default since v0.7.0 (the whole band
-     in bins, 32 receivers, zoomed waterfalls from the FPGA). Before
+     in bins, 64 receivers, zoomed waterfalls from the FPGA). Before
      v0.7.0 the standard one was the default and `bitstream =
      channelizer` chose the other. (v0.2.0 and v0.3.0 also had a
      `-channelizer` image.)
