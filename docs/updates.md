@@ -25,7 +25,7 @@ section sets where it looks, how often, and can turn it off.
 Over SSH (an `ssh_key` in `web888.txt`):
 
 ```sh
-rauc install https://github.com/jeskko/web888-ng-os/releases/download/v0.3.0/web888-ng-v0.3.0.raucb
+rauc install https://github.com/jeskko/web888-ng-os/releases/download/v0.23.0/web888-ng-v0.23.0.raucb
 reboot
 ```
 
@@ -41,8 +41,8 @@ reboot
   If the new system doesn't come up, the unit goes back to the old slot
   after three boots. The watchdog resets a hang, and `web888-boot-ok`
   reboots a unit whose web888d hasn't got there in four minutes: going
-  back takes about a quarter of an hour then. (Before the release after
-  v0.21.3 it didn't reboot: such a unit stayed up without its pages until
+  back takes about a quarter of an hour then. (Before v0.22.0
+  it didn't reboot: such a unit stayed up without its pages until
   somebody restarted it.) A web888d stopped by hand causes no reboot.
   With no tries left in either slot the unit starts in safe mode
   ([safe-mode.md](safe-mode.md)): reachable, without the radio.

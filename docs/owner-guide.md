@@ -124,11 +124,11 @@ Out to the Internet, each only when its setting is on:
 |---|---|---|
 | `api.github.com`, `github.com` and its download host | looking for and installing releases | `update.enabled` (on), `update.check_hours` (24) |
 | `spothole.app` (HTTPS) | live DX cluster spots shown on the spectrum | `dxspots.enabled` (on) |
+| `services.swpc.noaa.gov` (HTTPS) | sunspot numbers (daily) and the K index (every 30 minutes) for the propagation forecast | `propagation.fetch` (on) |
 | `report.pskreporter.info` (UDP 4739) | uploading FT8/FT4 spots from the skimmers | `report.pskreporter` (off; needs `station.callsign` and `station.locator`) |
 | `wsprnet.org` (HTTP) | uploading WSPR spots | `report.wsprnet` (off; the same) |
 | `time1-4.google.com` (NTP) | the clock (chrony; the time-code stations web888d receives also feed it: see below) | always |
 | your tunnel's server, or Cloudflare | the receiver from the Internet | a tunnel in `web888.txt` (none) |
-| your gpsd | the locator from GPS | `station.gpsd` (none) |
 | your syslog server, your MQTT broker | web888d's events (`syslog.events`, `mqtt.events`); with `syslog.system`, the system log too (systemd-netlogd) | `syslog.server`, `mqtt.server` (none) |
 
 On the local network: DHCP (unless static), mDNS (`<hostname>.local`,

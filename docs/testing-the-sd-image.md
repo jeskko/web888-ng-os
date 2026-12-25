@@ -6,10 +6,11 @@ loader, kernel, FPGA bitstream and the `web888d` server, all from the card.
 Nothing on the unit itself is written, so putting your original card back
 brings the stock firmware back exactly as it was.
 
-**Status: early hardware tests.** v0.2.0 has booted on one Web-888 from
-the card (2026-10-30): the boot into slot A, the network, the open bitstream
-and the right RF frequencies worked. More boards help: §4 lists what the
-emulator can't check.
+**Status: it has run on three Web-888s** (a tester's since v0.2.0,
+2026-10-30; two day and night since 2026-12-03): the boot, the network, reception at the
+right frequencies, GPS and updates over the network work. More boards
+still help, other hardware revisions above all: §4 lists what the emulator
+can't check. For everyday use, see [owner-guide.md](owner-guide.md).
 
 ## 1. What you need
 
@@ -83,7 +84,7 @@ The emulator can't check these. Each one matters:
 | 5 | The MAC address is the one the stock firmware used | your router's client list, or `web888-setup.log` |
 | 6 | It keeps running: leave it on for a day | the web page still works |
 | 7 | Power cuts: pull the power while it runs, and while changing the password (power on, pull it within a minute); it must boot again | §3 |
-| 8 | GPS, if you have the GPS option: time and position in the admin page | admin page |
+| 8 | GPS, if you have an antenna on its connector: the fix, the satellites and the pulses | admin page, **Clock** |
 
 How it can fail, and what each case suggests:
 

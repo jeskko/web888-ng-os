@@ -150,8 +150,8 @@ rewritten at each boot, so a tester can see why a setting didn't take.
 | 3 | `web888-setup` (the file, network, password, SSH key, log); mDNS from avahi | os | done |
 | 4 | SD image: 64 MB FAT, `web888.txt` shipped, release CI on tags | os CI | done |
 | 5 | emulator tests of 2-4 | hw/emu `tests/sd-image.sh` | done |
-| 6 | first boot on a real board with someone at it; the check list | user / test unit | open |
-| 7 | release notes, issue template, pre-release | os | open |
+| 6 | first boot on a real board with someone at it; the check list | user / test unit | done (2026-10-30, a tester's) |
+| 7 | release notes, issue template, pre-release | os | done, without an issue template |
 
 Decided while building it: U-Boot programs the Si5351 (a script of I2C
 writes for the 24.576 MHz crystal) rather than Linux, since the PL runs
