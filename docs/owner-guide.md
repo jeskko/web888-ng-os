@@ -70,7 +70,7 @@ back. Your web888-ng card keeps its settings for the next time.
 | what | where | changed by |
 |---|---|---|
 | network, hostname, SSH key, tunnels, safe mode | `web888.txt` on the card's FAT | editing the file on a computer; applied at the next boot |
-| the receiver: station, bands, limits, skimmers, DX spots, metrics, the bitstream, ... | `web888d.toml` on the card's `config` partition | the admin page's **Configuration** (most apply at once; some need a web888d restart, the page says which) |
+| the receiver: station, bands, limits, skimmers, DX spots, metrics, the bitstream, ... | `web888d.toml` on the card's `config` partition | the admin page's **Configuration** (most apply at once; some need a web888d restart, the page says which); a set of skimmers to start with: [configuration.md](https://github.com/jeskko/web888-ng/blob/main/doc/configuration.md#a-suggested-set) |
 | passwords | the admin password's hash in `web888d.toml` | **Passwords**, or `admin_password` in `web888.txt` |
 | the station's own frequency labels | `markers.csv` next to `web888d.toml` | **Labels** |
 

@@ -23,9 +23,9 @@ The latest releases; the rest, with their notes, are on the
 
 | Release | web888d | What's new |
 |---|---|---|
+| v0.24.0 | v0.26.0 | FreeDV digital voice in the browser, a new layout on the phone, a calmer web page and admin pages, WSPR skimmers at a third of the CPU |
 | v0.23.0 | v0.25.0 | 64 receivers (web888-ng-hw v0.7.0), audio without gaps for a full receiver, time-code delays against GPS, a steadier NAVTEX decoder; CVE statuses |
 | v0.22.0 | v0.24.0 | About 40 % less CPU for the FT8/FT4 skimmers and more decodes, times right over midnight, a TDoA page; an update whose web888d doesn't stay up goes back by itself; Linux 6.18.70 |
-| v0.21.3 | v0.23.1 | Security fixes: glibc (DNS responses with RES_NOAAAA, a regex double free), avahi's wide-area DNS-SD off; CVE statuses |
 
 ## What the image is
 
