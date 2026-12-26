@@ -14,7 +14,7 @@ SRC_URI = " \
     file://cloudflared.service \
 "
 # the release's asset digest
-SRC_URI[bin.sha256sum] = "d69bf75407afdd5af9dc07404c84cf3eaceb5d5ce6f2c50282608bdfb070fe60"
+SRC_URI[bin.sha256sum] = "b27d4805874a1731e11ef0830a586e3bc522fd17530c3feecc897897fcb6d7ab"
 
 S = "${UNPACKDIR}"
 

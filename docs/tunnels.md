@@ -220,13 +220,13 @@ The recipes pin each release by its SHA-256.
 
 * frp 0.72.1: https://github.com/fatedier/frp/releases/tag/v0.72.1
   (`frp_0.72.1_linux_arm_hf.tar.gz`).
-* cloudflared 2026.12.0: https://github.com/cloudflare/cloudflared/releases/tag/2026.12.0
+* cloudflared 2026.12.2: https://github.com/cloudflare/cloudflared/releases/tag/2026.12.2
   (`cloudflared-linux-armhf`). The token can also come from the
   `TUNNEL_TOKEN` variable, which the unit uses.
 * rathole 0.5.0: https://github.com/rapiz1/rathole/releases/tag/v0.5.0
   (`rathole-armv7-unknown-linux-musleabihf.zip`, built with the
   `embedded` features: client, server, Noise; packed with UPX). The
   transport settings are in its README.
-* chisel 1.12.0: https://github.com/jpillora/chisel/releases/tag/v1.12.0
-  (`chisel_1.12.0_linux_armv7.gz`). The client reads `AUTH` from the
+* chisel 1.13.1: https://github.com/jpillora/chisel/releases/tag/v1.13.1
+  (`chisel_1.13.1_linux_armv7.gz`). The client reads `AUTH` from the
   environment. Authfile remotes have the form `R:<interface>:<port>`.

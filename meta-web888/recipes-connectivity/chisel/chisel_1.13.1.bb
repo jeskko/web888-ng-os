@@ -14,7 +14,7 @@ SRC_URI = " \
     file://chisel.service \
 "
 # from the release's chisel_${PV}_checksums.txt
-SRC_URI[bin.sha256sum] = "47ba1886948a2a71d91b1bebd94783456c62aa5e839c7a44406d7bb6f5175858"
+SRC_URI[bin.sha256sum] = "63170458b3bbba6ec07ffd4015e18bfe0e04738f564f13604d0f23c088821040"
 
 S = "${UNPACKDIR}"
 
