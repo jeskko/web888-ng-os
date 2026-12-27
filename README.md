@@ -23,9 +23,9 @@ The latest releases; the rest, with their notes, are on the
 
 | Release | web888d | What's new |
 |---|---|---|
+| v0.25.0 | v0.27.0 | FreeDV stations on the air and their call signs, a light for the chance of hearing a station, space weather and the highest usable frequency now; Linux 6.18.71, OE-Core's December fixes |
 | v0.24.0 | v0.26.0 | FreeDV digital voice in the browser, a new layout on the phone, a calmer web page and admin pages, WSPR skimmers at a third of the CPU |
 | v0.23.0 | v0.25.0 | 64 receivers (web888-ng-hw v0.7.0), audio without gaps for a full receiver, time-code delays against GPS, a steadier NAVTEX decoder; CVE statuses |
-| v0.22.0 | v0.24.0 | About 40 % less CPU for the FT8/FT4 skimmers and more decodes, times right over midnight, a TDoA page; an update whose web888d doesn't stay up goes back by itself; Linux 6.18.70 |
 
 ## What the image is
 

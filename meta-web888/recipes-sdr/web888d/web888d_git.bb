@@ -11,9 +11,9 @@ SRC_URI = "git://github.com/jeskko/web888-ng.git;protocol=https;branch=main \
            file://web888d-safe.service \
            file://web888d.default \
            "
-# v0.26.0: FreeDV, the phone's new layout, a lighter WSPR decoder
-SRCREV = "9eda731e5fa7cd132d52c6ced19e9efba16f514b"
-PV = "0.26.0"
+# v0.27.0: FreeDV stations and call signs, lights for the chance, space weather
+SRCREV = "9397a04a6fc015e5952d6f9bdece85ea0eaa23cc"
+PV = "0.27.0"
 
 S = "${UNPACKDIR}/${BB_GIT_DEFAULT_DESTSUFFIX}"
 

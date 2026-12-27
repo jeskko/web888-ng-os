@@ -15,7 +15,7 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/GPL-3.0-or-later;md5=1c76c4cc35
 
 SRC_URI = "https://github.com/jeskko/web888-ng/releases/download/v${PV}/web888d-ui-v${PV}.tar.gz;subdir=ui"
 # from the release's SHA256SUMS
-SRC_URI[sha256sum] = "170f86e15d060b060266d401ac053297fd38fb094d85348b48148f0c064d172d"
+SRC_URI[sha256sum] = "09b93d948e71eaf41e146a84f61731346a6e3001830d5c23b6a9b245163c48f4"
 
 S = "${UNPACKDIR}/ui"
 
