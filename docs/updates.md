@@ -25,7 +25,7 @@ section sets where it looks, how often, and can turn it off.
 Over SSH (an `ssh_key` in `web888.txt`):
 
 ```sh
-rauc install https://github.com/jeskko/web888-ng-os/releases/download/v0.25.0/web888-ng-v0.25.0.raucb
+rauc install https://github.com/jeskko/web888-ng-os/releases/download/v0.26.0/web888-ng-v0.26.0.raucb
 reboot
 ```
 
