@@ -271,3 +271,11 @@ CVE_STATUS[CVE-2026-157697] = "not-reachable: system.* attributes on an overlay 
 # as the first needs; the second is s390's PCI.
 CVE_STATUS_WEB888_K_FS += "CVE-2026-142911"
 CVE_STATUS_WEB888_K_ARCH += "CVE-2026-99499"
+# The scan of 2026-12-29 (v0.26.0).
+CVE_STATUS_WEB888_K_ARCH += "CVE-2026-157754 CVE-2026-157760 CVE-2026-157765"
+CVE_STATUS_WEB888_K_AMD += "CVE-2026-157777 CVE-2026-157779"
+CVE_STATUS_WEB888_K_HW += "CVE-2026-157751"
+CVE_STATUS[CVE-2026-157704] = "not-applicable-config: the Intel Xe GPU driver is not built (CONFIG_DRM_XE off)"
+CVE_STATUS[CVE-2026-161608] = "not-applicable-config: fs-verity is not built (CONFIG_FS_VERITY off)"
+CVE_STATUS[CVE-2026-157846] = "not-reachable: needs a hwmon attribute whose mode root has changed; the board registers no hwmon device, and root is the only account with a login"
+CVE_STATUS[CVE-2026-157707] = "not-reachable: needs a receive window of 0 at connection setup, set with TCP_REPAIR_WINDOW (CAP_NET_ADMIN); nothing in the image uses TCP_REPAIR, and root is the only account with a login"
