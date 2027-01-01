@@ -23,9 +23,9 @@ The latest releases; the rest, with their notes, are on the
 
 | Release | web888d | What's new |
 |---|---|---|
+| v0.27.0 | v0.29.0 | New modes, in the browser and as skimmers: FT2, LQ8 (experimental), VARA, PACTOR and packet radio stations; JS8 skimmers; ALE in the browser; skimmers hear better and use less CPU |
 | v0.26.0 | v0.28.0 | DRM broadcasts in the browser, constellations and eye diagrams of the signals being decoded, warnings when the GPS isn't believable |
 | v0.25.0 | v0.27.0 | FreeDV stations on the air and their call signs, a light for the chance of hearing a station, space weather and the highest usable frequency now; Linux 6.18.71, OE-Core's December fixes |
-| v0.24.0 | v0.26.0 | FreeDV digital voice in the browser, a new layout on the phone, a calmer web page and admin pages, WSPR skimmers at a third of the CPU |
 
 ## What the image is
 

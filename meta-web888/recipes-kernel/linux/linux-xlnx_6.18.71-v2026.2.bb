@@ -279,3 +279,7 @@ CVE_STATUS[CVE-2026-157704] = "not-applicable-config: the Intel Xe GPU driver is
 CVE_STATUS[CVE-2026-161608] = "not-applicable-config: fs-verity is not built (CONFIG_FS_VERITY off)"
 CVE_STATUS[CVE-2026-157846] = "not-reachable: needs a hwmon attribute whose mode root has changed; the board registers no hwmon device, and root is the only account with a login"
 CVE_STATUS[CVE-2026-157707] = "not-reachable: needs a receive window of 0 at connection setup, set with TCP_REPAIR_WINDOW (CAP_NET_ADMIN); nothing in the image uses TCP_REPAIR, and root is the only account with a login"
+# The scan of 2026-12-30.
+CVE_STATUS_WEB888_K_HW += "CVE-2026-161622 CVE-2026-161623 CVE-2026-161662"
+CVE_STATUS_WEB888_K_SMB += "CVE-2026-161733"
+CVE_STATUS[CVE-2026-161700] = "not-applicable-config: the VMClock PTP driver (virtual machines') is not built (CONFIG_PTP_1588_CLOCK_VMCLOCK off)"
