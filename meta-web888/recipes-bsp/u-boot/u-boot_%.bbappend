@@ -43,3 +43,6 @@ CVE_STATUS[CVE-2026-158994] = "not-applicable-config: U-Boot is built without bt
 CVE_STATUS[CVE-2026-158995] = "not-applicable-config: U-Boot is built without cramfs"
 CVE_STATUS[CVE-2026-158996] = "not-reachable: needs a crafted SquashFS image; U-Boot reads files only from the FAT and the rootfs slots, which RAUC writes from signed bundles; writing another one needs root or the SD card in hand, and with either U-Boot itself can be replaced"
 CVE_STATUS[CVE-2026-162430] = "not-reachable: about boards whose U-Boot holds several signing keys; ours holds none and checks no FIT signatures (the bundles are signed for RAUC, in Linux); writing another kernel needs root or the SD card in hand, and with either U-Boot itself can be replaced"
+# The scan of 2027-01-02 (both fixed in 2026.04)
+CVE_STATUS[CVE-2025-70291] = "not-reachable: the mv command is run only by hand at the U-Boot prompt, on the serial console (the boot script does not use it, and there is no networking), and the overflow needs names of gigabytes; whoever is at the prompt can boot anything anyway"
+CVE_STATUS[CVE-2025-70292] = "not-reachable: needs a path of gigabytes given at the U-Boot prompt, on the serial console; the boot script loads fixed, short paths from the rootfs slots, which RAUC writes from signed bundles"
